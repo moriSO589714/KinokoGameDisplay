@@ -2,7 +2,7 @@
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
 #
-#?¿½O?¿½?¿½?¿½A?¿½Z?¿½b?¿½g?¿½?¿½?¿½?¿½?¿½?¿½f?¿½B?¿½?¿½?¿½N?¿½g?¿½?¿½(AssetStoreTools)?¿½Æ‹@?¿½?¿½?¿½?¿½?¿½Ìï¿½?¿½?¿½?¿½f?¿½[?¿½^?¿½?¿½?¿½?¿½?¿½?¿½?¿½Ä‚ï¿½?¿½?¿½f?¿½B?¿½?¿½?¿½N?¿½g?¿½?¿½(DelicateDatas)?¿½?¿½Ç‹L
+#?ï¿½ï¿½O?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½A?ï¿½ï¿½Z?ï¿½ï¿½b?ï¿½ï¿½g?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½f?ï¿½ï¿½B?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½N?ï¿½ï¿½g?ï¿½ï¿½?ï¿½ï¿½(AssetStoreTools)?ï¿½ï¿½Æ‹@?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½Ìï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½f?ï¿½ï¿½[?ï¿½ï¿½^?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½Ä‚ï¿½?ï¿½ï¿½?ï¿½ï¿½f?ï¿½ï¿½B?ï¿½ï¿½?ï¿½ï¿½?ï¿½ï¿½N?ï¿½ï¿½g?ï¿½ï¿½?ï¿½ï¿½(DelicateDatas)?ï¿½ï¿½?ï¿½ï¿½Ç‹L
 .utmp/
 /[Ll]ibrary/
 /[Tt]emp/
@@ -105,7 +105,7 @@ InitTestScene*.unity*
 /[Aa]ssets/Packages/GoogleAPIs/
 /[Aa]ssets/Plugins/
 /KinokinoAsobitai/
-/Assets/Resources/DOTweenSettings.asset
+/Assets/Resources/
 /[Pp]ackages/com.singularitygroup.hotreload/
 *.log
 /Assets/NuGet
