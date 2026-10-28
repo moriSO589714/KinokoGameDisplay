@@ -11,13 +11,6 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
-/[Aa]ssets/AssetStoreTools/
-/[Aa]ssets/DelicateDatas/
-/[Aa]ssets/Packages/GoogleAPIs/
-/[Aa]ssets/Plugins/
-/KinokinoAsobitai/
-/[Pp]ackages/com.singularitygroup.hotreload/
-*.log
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
@@ -107,6 +100,14 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
+/[Aa]ssets/AssetStoreTools/
+/[Aa]ssets/DelicateDatas/
+/[Aa]ssets/Packages/GoogleAPIs/
+/[Aa]ssets/Plugins/
+/KinokinoAsobitai/
+/Assets/Resources/DOTweenSettings.asset
+/[Pp]ackages/com.singularitygroup.hotreload/
+*.log
 /Assets/NuGet
 /Assets/NuGet.config
 /Assets/NuGet.config.meta
