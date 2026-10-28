@@ -110,6 +110,3 @@ InitTestScene*.unity*
 /Assets/NuGet
 /Assets/NuGet.config
 /Assets/NuGet.config.meta
-/Assets/Packages
-/Assets/Packages.meta 
-/Assets/packages.config
