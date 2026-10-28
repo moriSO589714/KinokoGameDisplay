@@ -108,5 +108,8 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
 /Assets/NuGet
-/Assets/Nuget.config
-/Assets/Package
+/Assets/NuGet.config
+/Assets/NuGet.config.meta
+/Assets/Packages
+/Assets/Packages.meta 
+/Assets/packages.config
