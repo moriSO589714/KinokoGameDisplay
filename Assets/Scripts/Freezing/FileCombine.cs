@@ -30,7 +30,7 @@ public class FileCombine
         //データ群を拡張子でソート
         string[] sortedFiles = new FreezingTools().sortingFilesByPath(slicedGamePath);
         DLData targetDLData = new DLData();
-        //DLDataクラスにソート後の一番始めに来るファイル(.00)をデシリアライズさせて、データを格納
+        //DLDataクラスにソート後の一番始めに来るファイルをデシリアライズさせて、データを格納
         targetDLData.DeserializeDataByFilePath(sortedFiles[0]);
 
         //targetDLDataから結合するゲームの詳細情報を取得する

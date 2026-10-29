@@ -101,8 +101,8 @@ public class GameDlProc
         {
             MistakeFiles mistakeFiles = null;
             mistakeFiles = new FreezingTools().hasAllRequiredData(tempSlicedGameDLPath);
-
-            string dlDataFilePath = Path.Combine(tempSlicedGameDLPath, mistakeFiles.FileName + new DLData().DLDataInfoFileExtention);
+            string dlDataFilePath = Path.Combine(tempSlicedGameDLPath, SplitRule.CreateSplitChunkName(mistakeFiles.FileName, 0));
+            
             DLData oldDLData = new DLData(dlDataFilePath);
             newDLData = GetDLDataFromDrive(metaDic, tempSlicedGameDLPath);
 
@@ -134,7 +134,7 @@ public class GameDlProc
         //拡張子が.000以外のファイルを進捗を表示させながら保存する
         foreach (var pair in needDlFileDic)
         {
-            if (pair.Key.EndsWith(newDLData.DLDataInfoFileExtention)) continue;
+            if (pair.Key.EndsWith(SplitRule.CreateSplitChunkName("",0))) continue;
             if (!_doingTaskFlag) return; //もし停止するようフラッグが変わっていた場合処理を中断する
 
             _onNetDriveGetFile.GetFile(pair.Value, pair.Key, tempSlicedGameDLPath);
@@ -219,8 +219,8 @@ public class GameDlProc
     protected virtual Dictionary<string,string> CreateLackDic(MistakeFiles mistakeFiles, Dictionary<string, string> metaDic)
     {
         string fileName = mistakeFiles.FileName;
-        //不足しているファイルをlong型のリストからstring型のファイル名に変更する
-        List<string> lackStrList = mistakeFiles.LackFiles.Select(x => string.Format("{0}.{1:D3}", fileName, x)).ToList();
+        //不足しているファイルをlong型のリストからstring型のファイル名に変更する      
+        List<string> lackStrList = mistakeFiles.LackFiles.Select(x => SplitRule.CreateSplitChunkName(fileName, x)).ToList();
         Dictionary<string, string> lackFilesDic = new Dictionary<string, string>();
         foreach(string lackFileName in lackStrList)
         {
@@ -243,7 +243,7 @@ public class GameDlProc
     {
         DLData gameDLData = new DLData();
 
-        Dictionary<string, string> dlDataFileNameAndDriveId = metaDic.Where(x => x.Key.EndsWith(gameDLData.DLDataInfoFileExtention)).ToDictionary(x => x.Key, x => x.Value);
+        Dictionary<string, string> dlDataFileNameAndDriveId = metaDic.Where(x => x.Key.EndsWith(SplitRule.CreateSplitChunkName("", 0))).ToDictionary(x => x.Key, x => x.Value);
         //.000ファイルの数が不正な場合
         if (dlDataFileNameAndDriveId == null || dlDataFileNameAndDriveId.Count == 0 || dlDataFileNameAndDriveId.Count > 1)
         {

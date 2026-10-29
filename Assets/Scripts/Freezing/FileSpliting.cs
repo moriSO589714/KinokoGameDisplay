@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using UnityEngine;
 
 /// <summary>
 /// フォルダをZIP圧縮して、チャンクで分割していくクラス
@@ -64,8 +61,8 @@ public class FileSpliting
             //https://learn.microsoft.com/ja-jp/dotnet/api/system.io.filestream.read?view=net-8.0#system-io-filestream-read(system-byte()-system-int32-system-int32)
             while ((bytesRead = fs.Read(buffer, 0,buffer.Length)) > 0)
             {
-                //保存先のパス string.Format()の使い方に注意
-                string chunkFileName = string.Format("{0}.{1:D5}", fileName, chunkIndex);
+                //保存先のパス string.Format()の使い方に注意                
+                string chunkFileName = SplitRule.CreateSplitChunkName(fileName, chunkIndex);
                 string chunkPath = Path.Combine(saveinPath, chunkFileName);
 
                 //分割ファイルを書き出し
@@ -81,7 +78,7 @@ public class FileSpliting
         chunkIndex--;
 
         DLData createdDLData = new DLData(fileSize, fileName, chunkIndex);
-        string dlDataFileName = fileName + createdDLData.DLDataInfoFileExtention;
+        string dlDataFileName = SplitRule.CreateSplitChunkName(fileName, 0);
         string dlDataPath = Path.Combine(saveinPath, dlDataFileName);
         //.000となるファイルにDLDataをシリアライズして保存する
         createdDLData.SerializeDLData(dlDataPath);
