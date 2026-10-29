@@ -26,8 +26,8 @@ public class OnNetUpdateGameInfoToSpSt : OnNetUpdateGameInfo
         ValueRange requestBody = new ValueRange() { Values = addValues};
 
         //値範囲の作成
-        int maxColumns = new AZLibrary().AlphabetLibrary[newGameInfo.Count - 1];
-        string range = $"A{targetRow}:{maxColumns}{targetRow}";
+        char maxColumns = new AZLibrary().AlphabetLibrary[newGameInfo.Count - 1];
+        string range = $"A{targetRow}:{maxColumns.ToString()}{targetRow}";
 
         SpreadsheetsResource.ValuesResource.UpdateRequest request
             = _sheetsService.Spreadsheets.Values.Update(requestBody, _sheetId, range);
