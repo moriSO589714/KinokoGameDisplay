@@ -62,7 +62,7 @@ public class CmdDownloadThumbnaill : CmdActForUseNetwork
         _cmdSceneManager.OutPutManager.SendLogMessage("サムネイルのダウンロードを行うゲームのフィルタリング情報を送信してください", OutPutTextLogColorSets.SystemDefault);
         //ローカル追加のゲームはサムネイルのダウンロードが行えないため、フィルタリング設定を修正
         _filtering.FixStatusList(new List<GameStatus>() { GameStatus.NotDownloaded, GameStatus.Downloaded, GameStatus.Downloading, GameStatus.UpdateAvailable });
-        _filtering.WaitSendCategory();
+        _filtering.WaitSendCategory(new CmdReturn(ReturnCmdReceiveMode));
     }
 
     private void ReceiveCmdFiltering(FilterCondition sendedFilterCondition)

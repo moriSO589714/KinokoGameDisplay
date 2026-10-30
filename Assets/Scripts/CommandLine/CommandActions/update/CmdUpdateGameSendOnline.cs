@@ -90,7 +90,13 @@ public class CmdUpdateGameSendOnline : CmdActForUseNetwork
 
     private void SelectGame(string message)
     {
-        List<GameData> matchGameDatas = new List<GameData>();
+        if (message == new CmdReturn().ReturnWord)
+        {
+            ReturnCmdReceiveMode();
+            return;
+        }
+
+            List<GameData> matchGameDatas = new List<GameData>();
         matchGameDatas = _allGameDatas.Where(x => x.GameID == message).ToList();
 
         GameData matchGameData = new GameData();
@@ -112,7 +118,7 @@ public class CmdUpdateGameSendOnline : CmdActForUseNetwork
         //ゲームがオンラインで追加されたかを確認する
         if(matchGameData.Status == GameStatus.ByLocal)
         {
-            _cmdSceneManager.OutPutManager.SendMessage("送信されたゲームはオンラインで追加されているため、このモードからはアップデートできません。IDを送信し直してください", OutPutTextLogColorSets.AccentDefault);
+            _cmdSceneManager.OutPutManager.SendMessage("送信されたゲームはオフラインで追加されているため、このモードからはアップデートできません。IDを送信し直してください", OutPutTextLogColorSets.AccentDefault);
             return;
         }
 

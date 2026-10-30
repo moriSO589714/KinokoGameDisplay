@@ -55,9 +55,8 @@ public class CmdFiltering
         
     }
 
-    public void WaitSendCategory()
-    {
-        CmdReturn cmdReturn = new CmdReturn(WaitSendCategory);
+    public void WaitSendCategory(CmdReturn cmdReturn)
+    {        
         string checkSentence = $"設定する項目名を送信してください(「{cmdReturn.ReturnWord}」で1つ前に戻れます)";
         foreach(string category in _currentFilterCondition._filteringCategory)
         {
@@ -75,11 +74,11 @@ public class CmdFiltering
         _currentFilterCondition.Statuses = newList;
     }
 
-    private void ReceiveFilteringCategory(string message, CmdReturn cmdReturn)
+    private void ReceiveFilteringCategory(string message, CmdReturn returnBeforeClass)
     {
-        if (cmdReturn.ReturnCheck(message)) return;
+        if (returnBeforeClass.ReturnCheck(message)) return;
 
-        CmdReturn returnWaitSendCategory = new CmdReturn(WaitSendCategory);
+        CmdReturn returnWaitSendCategory = new CmdReturn(() => WaitSendCategory(returnBeforeClass));
         if(message == _currentFilterCondition._filteringCategory[0])
         {
             _cmdSceneManager.OutPutManager.SendLogMessage("ステータスを送信してください", OutPutTextLogColorSets.SystemDefault);
@@ -103,7 +102,7 @@ public class CmdFiltering
         else if (message == _currentFilterCondition._filteringCategory[4])
         {
             _cmdSceneManager.OutPutManager.SendLogMessage("ゲームIDを送信してください", OutPutTextLogColorSets.SystemDefault);
-            _cmdSceneManager.InputFieldManager.ChangeAction((string message) => ReceiveId(message, cmdReturn), _idsWec);
+            _cmdSceneManager.InputFieldManager.ChangeAction((string message) => ReceiveId(message, returnWaitSendCategory), _idsWec);
         }
         else if(message == _currentFilterCondition._filteringCategory[5])
         {

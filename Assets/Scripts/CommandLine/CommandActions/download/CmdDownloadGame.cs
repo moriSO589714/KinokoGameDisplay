@@ -58,10 +58,10 @@ public class CmdDownloadGame : CmdActForUseNetwork
     {
         _cmdSceneManager.OutPutManager.SendLogMessage("ダウンロードするゲームのフィルタリング情報を送信してください", OutPutTextLogColorSets.SystemDefault);
         //ダウンロードが可能なゲームはステータスが全てNotDownloadなのでフィルタリング設定を修正
-        _filtering.FixStatusList(new List<GameStatus>() { GameStatus.NotDownloaded});
-        _filtering.WaitSendCategory();
+        _filtering.FixStatusList(new List<GameStatus>() { GameStatus.NotDownloaded});        
+        _filtering.WaitSendCategory(new CmdReturn(ReturnCmdReceiveMode));
     }
-
+      
     private void ReceiveCmdFiltering(FilterCondition sendedFilterCondition)
     {
         _currentFilterCondition = sendedFilterCondition;

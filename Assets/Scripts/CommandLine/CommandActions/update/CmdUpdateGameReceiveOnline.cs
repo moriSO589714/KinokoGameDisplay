@@ -10,7 +10,7 @@ public class CmdUpdateGameReceiveOnline : CmdDownloadGame
         //新しいバージョンが存在するものだけをフィルタリングに含めるように調整
         _filtering.FixStatusList(new List<GameStatus>() { GameStatus.UpdateAvailable });
         //実行
-        _filtering.WaitSendCategory();
+        _filtering.WaitSendCategory(new CmdReturn(ReturnCmdReceiveMode));
     }
 
     //ダウンロードの実行

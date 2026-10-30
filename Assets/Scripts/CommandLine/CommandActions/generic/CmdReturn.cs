@@ -13,6 +13,8 @@ public class CmdReturn
         ReturnAct = returnAct;
     }
 
+    public CmdReturn() { }
+
     public bool ReturnCheck(string message)
     {
         if(message == ReturnWord)
