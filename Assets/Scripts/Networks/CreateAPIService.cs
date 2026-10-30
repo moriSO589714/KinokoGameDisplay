@@ -1,9 +1,7 @@
-﻿using Cysharp.Threading.Tasks;
-using Google.Apis.Auth.OAuth2;
+﻿using Google.Apis.Auth.OAuth2;
 using Google.Apis.Drive.v3;
 using Google.Apis.Services;
 using Google.Apis.Sheets.v4;
-using System.Diagnostics;
 using System.IO;
 using System.Text;
 
@@ -35,18 +33,23 @@ public class CreateAPIService
 
     public SheetsService CreateSheetAPIService()
     {
+        var factory = new NoCookieHttpClientFactory();
         GoogleCredential credential;
 
         //string型のパスキーをメモリ上に置き、ストリームを利用して認証情報を作成する
         byte[] pathKeyByte = Encoding.UTF8.GetBytes(_jsonPathKey);
         using (var stream = new MemoryStream(pathKeyByte))
         {
-            credential = GoogleCredential.FromStream(stream).CreateScoped(SheetsService.ScopeConstants.Spreadsheets);
+            credential = 
+                GoogleCredential.FromStream(stream)
+                .CreateScoped(SheetsService.ScopeConstants.Spreadsheets)
+                .CreateWithHttpClientFactory(factory);
         }
 
         SheetsService sheetService = new SheetsService(new BaseClientService.Initializer()
         {
             HttpClientInitializer = credential,
+            HttpClientFactory = factory,
             ApplicationName = "Spread Sheet",
         });
 
@@ -55,18 +58,22 @@ public class CreateAPIService
 
     public DriveService CreateDriveAPIService()
     {
+        var factory = new NoCookieHttpClientFactory();
         GoogleCredential credential;
 
         //string型のパスキーをメモリ上に置き、ストリームを利用して認証情報を作成する
         byte[] pathKeyByte = Encoding.UTF8.GetBytes(_jsonPathKey);
         using (var stream = new MemoryStream(pathKeyByte))
         {
-            credential = GoogleCredential.FromStream(stream).CreateScoped(DriveService.ScopeConstants.Drive);
+            credential = GoogleCredential.FromStream(stream)
+                .CreateScoped(DriveService.ScopeConstants.Drive)
+                .CreateWithHttpClientFactory(factory);
         }
 
         DriveService service = new DriveService(new BaseClientService.Initializer()
         {
             HttpClientInitializer = credential,
+            HttpClientFactory = factory,
             ApplicationName = "DriveService"
         });
         return service;
