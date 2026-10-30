@@ -33,7 +33,7 @@ public class CheckDownloadPanel : UIPanel
         //ダウンロード用のタスクを作成してキューに追加
         GameDlTask dlTask = new DownloadGame().CreateGameDlTaskAndAddCue(_dlGameData, _gameDlCue);
         GameStartButton localGameStartButton = _currentGameStartButton;
-        //ダウンロード終了時にボタンのスプライトを更新するようにしておく
+        //ダウンロード終了時にボタンのスプライトを更新するようにしておく(呼ばれた後も購読し続ける。対応)
         _wathingGameDlCue.EndProgressTaskSendTaskName += (string endTaskName) => ChangeSpriteWhenEndDownload(dlTask, endTaskName, localGameStartButton);
         //ダウンロード中であることが分かるようにゲームボックスのスプライトを差し替える
         _currentGameStartButton.ChangeButtonImage();

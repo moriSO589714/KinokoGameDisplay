@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class GameLibraryMainPanelManager : MonoBehaviour
@@ -35,6 +34,8 @@ public class GameLibraryMainPanelManager : MonoBehaviour
     private void Awake()
     {
         _gameStartButtonClickChanger = new GameStartButtonClickSwitcher(_checkDlPanel, _checkUpdatePanel, _gameDlCue, _watchingGameDlCueForUI);
+        _thumbnail.ClickAct += InstantiateLoadingAnim;
+        _thumbnail.ClickAct += () => _gameImageDownloaderForUI.OnClickAction(_currentGameData, (string gameId) => SetImage(gameId), () => Destroy(_instantiatedLoadingAnim));
     }
 
     public void SetData(GameData newGameData)
@@ -59,8 +60,6 @@ public class GameLibraryMainPanelManager : MonoBehaviour
             _gameLibrarySubPanel.SetData(_currentGameData);
         };
 
-        _thumbnail.ClickAct += InstantiateLoadingAnim;
-        _thumbnail.ClickAct += () => _gameImageDownloaderForUI.OnClickAction(_currentGameData, (string gameId) => SetImage(gameId), () => Destroy(_instantiatedLoadingAnim));
 
         //UIの変更を即時実行
         Canvas.ForceUpdateCanvases();

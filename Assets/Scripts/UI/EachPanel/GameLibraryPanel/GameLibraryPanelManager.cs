@@ -1,17 +1,14 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class GameLibraryPanelManager : UIPanel
 {
-
     [SerializeField] private MonitorPlayerInput _monitorPlayerInput;
     [SerializeField] private  LibraryCellsManager _libraryCellsManager;
     [SerializeField] private  GameLibraryMainPanelManager _mainPanelManager;
     [SerializeField] private GameLibraryMoveMainPanel _moveMainPanel;   
     [SerializeField] private UIActBase _closeMrk;
-
 
     public override void InitPanel()
     {
@@ -19,7 +16,6 @@ public class GameLibraryPanelManager : UIPanel
         _monitorPlayerInput.OnMouseScroll += _libraryCellsManager.OnScroll;
         _monitorPlayerInput.OnMouseScroll += _moveMainPanel.OnScroll;
         base.InitPanel();
-
 
         _closeMrk.ClickAct = OnCloseProc;
     }

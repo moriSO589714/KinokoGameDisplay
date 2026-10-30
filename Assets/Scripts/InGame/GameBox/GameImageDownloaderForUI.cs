@@ -11,6 +11,7 @@ public class GameImageDownloaderForUI : MonoBehaviour
 
     public void OnClickAction(GameData targetGameData, Action<string> setImageAct, Action endImageDownloadAct)
     {
+        if (targetGameData == null) return;
         StartDownloadImage(targetGameData, setImageAct ,endImageDownloadAct);
     }
 

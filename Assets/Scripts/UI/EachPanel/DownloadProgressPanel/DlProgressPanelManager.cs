@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System;
 using Cysharp.Threading.Tasks;
-using UnityEngine.UIElements;
 
 public class DlProgressPanelManager : UIPanel
 {
