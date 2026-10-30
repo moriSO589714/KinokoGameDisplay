@@ -115,6 +115,7 @@ public class CmdInputFieldManager : MonoBehaviour
     public void ReturnCommandReceive()
     {
         _endModeAction?.Invoke();
+        _endModeAction = null;
         _setCommandReceiver?.Invoke();
     }
 
