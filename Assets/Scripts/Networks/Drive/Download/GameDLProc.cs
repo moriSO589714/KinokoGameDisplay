@@ -101,16 +101,21 @@ public class GameDlProc
         {
             MistakeFiles mistakeFiles = null;
             mistakeFiles = new FreezingTools().hasAllRequiredData(tempSlicedGameDLPath);
-            string dlDataFilePath = Path.Combine(tempSlicedGameDLPath, SplitRule.CreateSplitChunkName(mistakeFiles.FileName, 0));
+            string dlDataFileName = SplitRule.CreateSplitChunkName(mistakeFiles.FileName, 0);
+            string dlDataFilePath = Path.Combine(tempSlicedGameDLPath, dlDataFileName);
             
+            //昔のdlDataの情報を取っておく
             DLData oldDLData = new DLData(dlDataFilePath);
-            newDLData = GetDLDataFromDrive(metaDic, tempSlicedGameDLPath);
+            //新しいdlDataをダウンロード
+            newDLData = GetDLDataFromDrive(metaDic, tempGameDLPath);
 
             //前回のダウンロードからゲームデータに更新がかけられているかを確認する
             if (CheckUpdated(oldDLData, newDLData))
             {
+                //前回ダウンロードしたファイル群を削除
                 DirectoryActs.RefleshDir(tempSlicedGameDLPath);
-                newDLData.SerializeDLData(tempSlicedGameDLPath);
+                //DlDataファイルの移動
+                File.Move(Path.Combine(tempGameDLPath, dlDataFileName), dlDataFilePath);
                 needDlFileDic = metaDic;
             }
             else //アップデートが行われておらずそのまま流用可能
