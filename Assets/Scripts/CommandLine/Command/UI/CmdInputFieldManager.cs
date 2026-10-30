@@ -35,6 +35,8 @@ public class CmdInputFieldManager : MonoBehaviour
     private Action _nextSelectBox;
     private Action _previousSelectBox;
 
+    private bool _isRegisterCandidateBox = false;
+
     private void Awake()
     {
         _nextSelectBox = () => _candidateBoxManager.MovePerSelectBox(true);
@@ -150,18 +152,26 @@ public class CmdInputFieldManager : MonoBehaviour
     {
         _candidateBoxManager.InstCandidateBoxs(estimateWords, _candidateStartPos);
 
-        _monitorPlayerInput.TabButtonAct += _nextSelectBox;
-        _monitorPlayerInput.UpArrowAct += _nextSelectBox;
-        _monitorPlayerInput.DownArrowAct += _previousSelectBox;
+        if (!_isRegisterCandidateBox)
+        {
+            _monitorPlayerInput.TabButtonAct += _nextSelectBox;
+            _monitorPlayerInput.UpArrowAct += _nextSelectBox;
+            _monitorPlayerInput.DownArrowAct += _previousSelectBox;
+            _isRegisterCandidateBox = true;
+        }
     }
 
     private void ClearCandidateBox()
     {
         _candidateBoxManager.ClearBoxs();
 
-        _monitorPlayerInput.TabButtonAct -= _nextSelectBox;
-        _monitorPlayerInput.UpArrowAct -= _nextSelectBox;
-        _monitorPlayerInput.DownArrowAct -= _previousSelectBox;
+        if (_isRegisterCandidateBox)
+        {
+            _monitorPlayerInput.TabButtonAct -= _nextSelectBox;
+            _monitorPlayerInput.UpArrowAct -= _nextSelectBox;
+            _monitorPlayerInput.DownArrowAct -= _previousSelectBox;
+            _isRegisterCandidateBox = false;
+        }
     }
 
     private void ReflectCandidiateValue()
