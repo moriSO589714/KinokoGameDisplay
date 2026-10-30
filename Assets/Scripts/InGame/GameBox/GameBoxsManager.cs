@@ -23,7 +23,6 @@ public class GameBoxsManager : BoxManager
     {
         base.Awake();
         _gameBoxButtonClickSwitcher = new GameStartButtonClickSwitcher(_checkDlPanel, _checkUpdataPanel, _gameDlCue, _watchingGameDlCueForUI);
-        _gameImageDownLoaderForUI = new GameImageDownloaderForUI();
     }
 
     /// <summary>
