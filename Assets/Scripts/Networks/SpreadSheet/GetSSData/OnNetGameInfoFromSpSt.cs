@@ -29,9 +29,10 @@ public class OnNetGameInfoFromSpSt : OnNetGameInfo
             //リクエストの送信
             response = request.Execute();
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new Exception("スプレッドシートの値の取得に失敗しました", ex);
+            UnityEngine.Debug.LogError("スプレッドシートの値の取得に失敗しました");
+            throw;
         }
 
         var responseValues = response.Values;

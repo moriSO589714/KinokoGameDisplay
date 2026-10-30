@@ -30,9 +30,10 @@ public class OnNetDeleteRowToSpSt : OnNetDeleteRow
         {
             var response = request.Execute();       
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new System.Exception("スプレッドシートの行の削除に失敗しました", ex);
+            UnityEngine.Debug.LogError("スプレッドシートの行の削除に失敗しました");
+            throw;
         }
     }
 }

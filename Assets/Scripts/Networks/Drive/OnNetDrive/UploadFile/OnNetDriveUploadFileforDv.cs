@@ -1,7 +1,6 @@
 ﻿using Google.Apis.Drive.v3;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
+using System.Runtime.ExceptionServices;
 using UnityEngine;
 
 public class OnNetDriveUploadFileforDv : OnNetDriveUploadFile
@@ -47,7 +46,8 @@ public class OnNetDriveUploadFileforDv : OnNetDriveUploadFile
         if(progress.Status != Google.Apis.Upload.UploadStatus.Completed)
         {
             //アップロードが正常に終了しなかった場合
-            throw new System.Exception("アップロードに失敗", progress.Exception);
+            Debug.LogError("アップロードに失敗");
+            ExceptionDispatchInfo.Capture(progress.Exception).Throw();
         }
         //正常終了した場合はGoogleDriveIDを返して終了
         return request.ResponseBody.Id;

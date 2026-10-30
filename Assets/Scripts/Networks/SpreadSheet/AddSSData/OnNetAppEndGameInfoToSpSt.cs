@@ -1,7 +1,9 @@
 ﻿using Google.Apis.Sheets.v4;
 using Google.Apis.Sheets.v4.Data;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using UnityEngine;
 
 public class OnNetAppEndGameInfoToSpSt : OnNetAppEndGameInfo
 {
@@ -38,9 +40,10 @@ public class OnNetAppEndGameInfoToSpSt : OnNetAppEndGameInfo
             //リクエストの実行
             request.Execute();
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new System.Exception("スプレッドシートの値追加に失敗しました", ex);
+            UnityEngine.Debug.LogError("スプレッドシートの値追加に失敗しました");
+            throw;
         }
     }
 }

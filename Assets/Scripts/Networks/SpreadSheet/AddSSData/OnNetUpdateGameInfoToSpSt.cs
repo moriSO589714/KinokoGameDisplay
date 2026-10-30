@@ -38,9 +38,10 @@ public class OnNetUpdateGameInfoToSpSt : OnNetUpdateGameInfo
         {
             request.Execute();
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new System.Exception("スプレッドシートの値の更新に失敗しました", ex);
+            UnityEngine.Debug.LogError("スプレッドシートの値の更新に失敗しました");
+            throw;
         }
     }
 }

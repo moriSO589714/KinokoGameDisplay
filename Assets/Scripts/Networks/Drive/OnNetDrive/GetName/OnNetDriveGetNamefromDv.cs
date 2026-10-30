@@ -1,4 +1,5 @@
 ﻿using Google.Apis.Drive.v3;
+using UnityEngine;
 
 public class OnNetDriveGetNamefromDv : OnNetDriveGetName
 {
@@ -19,9 +20,10 @@ public class OnNetDriveGetNamefromDv : OnNetDriveGetName
             var result = request.Execute();
             folderName = result.Name;
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new System.Exception("ドライブ上のフォルダ名取得に失敗しました", ex);
+            Debug.LogError("スプレッドシートの値の取得に失敗しました");
+            throw;
         }
         return folderName;
     }

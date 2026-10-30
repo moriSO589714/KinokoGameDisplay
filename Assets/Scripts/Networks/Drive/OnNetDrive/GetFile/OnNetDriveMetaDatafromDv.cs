@@ -1,5 +1,6 @@
 ﻿using Google.Apis.Drive.v3;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 public class OnNetDriveMetaDatafromDv : OnNetDriveMetaData
 {
@@ -19,8 +20,8 @@ public class OnNetDriveMetaDatafromDv : OnNetDriveMetaData
         //リクエストの作成
         var request = _driveService.Files.List();
         //クエリパラメータの指定
-        request.Q = "'" + driveFolderId + "' in parents";
-        request.Fields = "nextPageToken, files(id,name)"; //nextPageTokenは1度の取得上限に達した際、次の検索に利用する
+        request.Q = "'" + driveFolderId + "' in parents and trashed = false";
+        request.Fields = "nextPageToken, files(id,name)"; //nextPageTokenは1度の取得上限に達した際、次の検索に利用する        
 
         var files = new List<Google.Apis.Drive.v3.Data.File>();
         try
@@ -32,9 +33,10 @@ public class OnNetDriveMetaDatafromDv : OnNetDriveMetaData
                 request.PageToken = result.NextPageToken;
             } while (!string.IsNullOrEmpty(request.PageToken));
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new System.Exception("メタデータの取得に失敗しました", ex);
+            UnityEngine.Debug.LogError("メタデータの取得に失敗しました");
+            throw;
         }
 
         Dictionary<string, string> jsonDatas = new Dictionary<string, string>();

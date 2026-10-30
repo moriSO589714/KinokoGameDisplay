@@ -1,5 +1,6 @@
 ﻿using Google.Apis.Drive.v3;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class OnNetGetParentIdfromDv : OnNetGetParentId
 {
@@ -23,9 +24,10 @@ public class OnNetGetParentIdfromDv : OnNetGetParentId
             //親のドライブIDをstrignのリストとして取得
             parentId = result.Parents as List<string>;
         }
-        catch (Google.GoogleApiException ex)
+        catch
         {
-            throw new System.Exception("ドライブ上の親ファイルのid取得に失敗しました", ex);
+            Debug.LogError("ドライブ上の親ファイルのid取得に失敗しました");
+            throw;
         }
 
         //現行(2026)のドライブではほとんどの場合親フォルダは一つになるため、一つ目の要素を親フォルダのIDとして返す
