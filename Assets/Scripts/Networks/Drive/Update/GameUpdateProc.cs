@@ -88,9 +88,6 @@ public class GameUpdateProc
         //idがフォルダ名になっているドライブフォルダのDriveIDを取得する
         string parentFolderId = _onNetGetParentId.GetParentId(driveId);
 
-        //ドライブに保存されているアップデート前のデータを削除する
-        progress?.ChangeState("アップデート前データの削除を実行中");
-        _onNetDelete.DeleteFolder(driveId);
 
         //ゲームデータのアップロード
         GameUploadProc gameUploadProc = new GameUploadProc(_onNetCreateFolder, _onNetDriveUploadFile, _onNetAppEndGameInfo, _onNetGetParentId, _onNetDriveGetName, _onNetDelete);
@@ -115,6 +112,11 @@ public class GameUpdateProc
 
         //スプレッドシートへの書き込み
         WriteSheetForUpdate(uploadGameData.GameID, uploadGameData);
+
+        //全てが正常に終了していれば、以前のアップロードデータを削除する
+        progress?.ChangeState("アップデート前データの削除を実行中");
+        _onNetDelete.DeleteFolder(driveId);
+
     }
 
     private void WriteSheetForUpdate(string targetGameId, GameData registerGameData)
