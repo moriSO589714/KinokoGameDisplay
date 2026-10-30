@@ -57,8 +57,11 @@ public class GameDlCue : MonoBehaviour
         ctsForRecovery?.Cancel();
 
         //実行中以外の全てのタスクを破棄
-        List<GameDlTask> progressTask = new List<GameDlTask>(1) { onProgressTask };
-        GameDlTasksList = progressTask;
+        if (onProgressTask != null)
+        {
+            List<GameDlTask> progressTask = new List<GameDlTask>(1) { onProgressTask };
+            GameDlTasksList = progressTask;
+        }
 
         //実行中のタスクを破棄
         DestroyProgressTask();
@@ -178,6 +181,8 @@ public class GameDlCue : MonoBehaviour
         if (onProgressTask == null) return;
 
         HandleTaskList((0, GameDlTasksList[0].TaskName), (-1, null));
+
+        onProgressTask = null;
     }
 
     /// <summary>
