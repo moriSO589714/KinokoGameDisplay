@@ -61,19 +61,13 @@ public class CmdUpdateGameSendOnline : CmdActForUseNetwork
         _cmdSceneManager.OutPutManager.SendLogMessage("オンラインアップデートモードに変更します", OutPutTextLogColorSets.SystemDefault);
         _ctsForUpdate = new CancellationTokenSource();
 
-        try
-        {
-            PrepareUsingNetwork();
-        }
-        catch(System.Exception e)
+        PrepareUsingNetwork().Forget(ex =>
         {
             if (_ctsForLoadSpreadSheet.IsCancellationRequested) return;
-
-            _cmdSceneManager.OutPutManager.SendLogMessage("ゲーム情報の取得に失敗しました。モードを終了します", OutPutTextLogColorSets.AccentDefault);
+            _cmdSceneManager.OutPutManager.SendLogMessage("ゲーム情報の取得に失敗しました。モードを終了します。", OutPutTextLogColorSets.AccentDefault);
             ReturnCmdReceiveMode();
-            Debug.Log(e);
-            return;
-        }
+            Debug.LogException(ex);
+        });
     }
 
     protected override async UniTask LoadSpreadSheetData()

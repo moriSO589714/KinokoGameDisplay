@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Cysharp.Threading.Tasks;
+using System;
 using System.Linq;
 using UnityEngine;
 
@@ -29,7 +30,7 @@ public class MainUIManager : MonoBehaviour
         InitMainUI();
     }
 
-    public void InitMainUI()
+    public async UniTask InitMainUI()
     {
         CommonStateManager commonStateManager = CommonStateManager.Instance;
 
@@ -82,7 +83,7 @@ public class MainUIManager : MonoBehaviour
         Debug.Log("各デリゲートの割り当てに成功しました(main)");
 
         //ローカルで保存されているゲームをロードしてgameBoxを作成する=====================
-        new SetGameBoxs(_gameBoxManager).SetAllGameBoxfromLocal();
+        await new SetGameBoxs(_gameBoxManager).SetAllGameBoxfromLocal();
         //================================================================================        
 
         Debug.Log("ゲームデータのロードに成功しました(main)");

@@ -18,20 +18,13 @@ public class CmdDownloadGame : CmdActForUseNetwork
     public override void FirstCall()
     {
         base.FirstCall();        
-
-        try
-        {
-            PrepareUsingNetwork();
-        }
-        catch (Exception e)
+        PrepareUsingNetwork().Forget(ex =>
         {
             if (_ctsForLoadSpreadSheet.IsCancellationRequested) return;
-
             _cmdSceneManager.OutPutManager.SendLogMessage("ゲーム情報の取得に失敗しました。モードを終了します。", OutPutTextLogColorSets.AccentDefault);
             ReturnCmdReceiveMode();
-            Debug.LogException(e);
-            return;
-        }
+            Debug.LogException(ex);
+        });
     }
 
     protected override void End()
