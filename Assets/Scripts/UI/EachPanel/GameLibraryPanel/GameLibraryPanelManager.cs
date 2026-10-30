@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GameLibraryPanelManager : UIPanel
@@ -26,7 +27,7 @@ public class GameLibraryPanelManager : UIPanel
     public void SetData(GameData firstSelectGameData = null)
     {
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> currentAllGameDatas = gameDatasSingleton.AllGameDatas;
+        List<GameData> currentAllGameDatas = gameDatasSingleton.AllGameDatas.ToList();
         int firstSelectIndex = currentAllGameDatas.IndexOf(firstSelectGameData);
         if(firstSelectIndex == -1 || currentAllGameDatas[firstSelectIndex] == null)
         {

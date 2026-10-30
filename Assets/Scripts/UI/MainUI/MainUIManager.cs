@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -91,7 +92,7 @@ public class MainUIManager : MonoBehaviour
 
         //リロードボタンのAction代入
         GameDatasSingleton gameDataSingleton = GameDatasSingleton.Instance;
-        _reloadButton.ClickAct = () => { _gameBoxManager.GenerateBoxs(gameDataSingleton.AllGameDatas); };
+        _reloadButton.ClickAct = () => { _gameBoxManager.GenerateBoxs(gameDataSingleton.AllGameDatas.ToList()); };
 
         Debug.Log("メインシーンのロードに成功しました(main)");
     }

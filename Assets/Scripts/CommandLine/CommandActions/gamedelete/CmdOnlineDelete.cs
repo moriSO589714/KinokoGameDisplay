@@ -82,9 +82,8 @@ public class CmdOnlineDelete : CmdDelete
 
         //wecとして取得する
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> gameDatas = gameDatasSingleton.AllGameDatas;
-        //ローカルのみに保存されているものを除く
-        gameDatas.RemoveAll(x => x.Status == GameStatus.ByLocal);
+        //オンラインに存在するゲームデータのみのリストをAllGameDatasから作る
+        List<GameData> gameDatas = gameDatasSingleton.AllGameDatas.Where(x => x.Status != GameStatus.ByLocal).ToList();
         //idを取り出してwecにする
         _gameIdLib = CreateLibFromGameDatas.CreateGameIdLib(gameDatas);
 

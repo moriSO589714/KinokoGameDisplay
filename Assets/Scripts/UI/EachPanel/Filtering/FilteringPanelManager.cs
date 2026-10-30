@@ -46,12 +46,12 @@ public class FilteringPanelManager : UIPanel
         List<GameData> registerGameDatas = new List<GameData>();
         if(currentFilterCondition == null)
         {
-            registerGameDatas = gameDatasSingleton.AllGameDatas;
+            registerGameDatas = gameDatasSingleton.AllGameDatas.ToList();
             currentFilterCondition = null;
         }
         else
         {
-            registerGameDatas = GameBoxFilter.FilteringGameDatas(currentFilterCondition, gameDatasSingleton.AllGameDatas);
+            registerGameDatas = GameBoxFilter.FilteringGameDatas(currentFilterCondition, gameDatasSingleton.AllGameDatas.ToList());
         }
 
         //シングルトンに登録する

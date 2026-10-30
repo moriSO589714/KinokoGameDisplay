@@ -82,7 +82,7 @@ public class CmdUpdateGameSendOnline : CmdActForUseNetwork
         if (_ctsForLoadSpreadSheet.IsCancellationRequested) return;
 
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        _allGameDatas = gameDatasSingleton.AllGameDatas;
+        _allGameDatas = gameDatasSingleton.AllGameDatas.ToList();
         _idLib = CreateLibFromGameDatas.CreateGameIdLib(_allGameDatas);
         _cmdSceneManager.InputFieldManager.ChangeAction(SelectGame, _idLib);
         _cmdSceneManager.OutPutManager.SendLogMessage("アップデートするゲームのIDを送信してください", OutPutTextLogColorSets.SystemDefault);

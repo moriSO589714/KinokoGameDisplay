@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 
 public class CmdGameList : CmdAct
 {
@@ -15,7 +16,7 @@ public class CmdGameList : CmdAct
     private void ReceiveFiltering(FilterCondition condition)
     {
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> matchGameDatas = GameBoxFilter.FilteringGameDatas(condition, gameDatasSingleton.AllGameDatas);
+        List<GameData> matchGameDatas = GameBoxFilter.FilteringGameDatas(condition, gameDatasSingleton.AllGameDatas.ToList());
 
         if(matchGameDatas == null || matchGameDatas.Count == 0)
         {

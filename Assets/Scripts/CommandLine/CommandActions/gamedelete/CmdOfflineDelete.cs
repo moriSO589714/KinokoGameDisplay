@@ -1,7 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
+using System.Linq;
 
 public class CmdOfflineDelete : CmdDelete
 {
@@ -16,9 +15,8 @@ public class CmdOfflineDelete : CmdDelete
         base.FirstCall();        
 
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> gameDatas = gameDatasSingleton.AllGameDatas;
-        //オンライン上のみに存在するものを除く
-        gameDatas.RemoveAll(x => x.Status == GameStatus.NotDownloaded);
+        //ローカルに存在するゲームデータのみのリストをAllGameDatasから作る
+        List<GameData> gameDatas = gameDatasSingleton.AllGameDatas.Where(x => x.Status != GameStatus.NotDownloaded).ToList();
         _gameIdLib = CreateLibFromGameDatas.CreateGameIdLib(gameDatas);
 
         CmdDeleteEntrance();

@@ -41,7 +41,7 @@ public class CmdGameInfoInputer
 
         //各項目のwecを取得する
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> gameDatas = gameDatasSingleton.AllGameDatas;
+        List<GameData> gameDatas = gameDatasSingleton.AllGameDatas.ToList();
 
         _tagsLib = CreateLibFromGameDatas.CreateTagsLib(gameDatas);
         _devsLib = CreateLibFromGameDatas.CreateDeveropperLib(gameDatas);

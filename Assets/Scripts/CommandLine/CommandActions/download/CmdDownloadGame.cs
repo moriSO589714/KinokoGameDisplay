@@ -1,6 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -105,7 +104,7 @@ public class CmdDownloadGame : CmdActForUseNetwork
     private List<GameData> PickUpMatchGameData(FilterCondition filterCondition)
     {
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> matchGameDatas = GameBoxFilter.FilteringGameDatas(filterCondition, gameDatasSingleton.AllGameDatas);
+        List<GameData> matchGameDatas = GameBoxFilter.FilteringGameDatas(filterCondition, gameDatasSingleton.AllGameDatas.ToList());
         //現在のダウンロード候補としてフィールドに保存しておく
         _candidateGameDatas = new List<GameData>(matchGameDatas);
 

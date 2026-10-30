@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -94,7 +95,7 @@ public class CmdDownloadThumbnaill : CmdActForUseNetwork
     private List<GameData> PickUpMatchGameData(FilterCondition filterCondition)
     {
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> matchGameDatas = GameBoxFilter.FilteringGameDatas(_currentFilterCondition, gameDatasSingleton.AllGameDatas);
+        List<GameData> matchGameDatas = GameBoxFilter.FilteringGameDatas(_currentFilterCondition, gameDatasSingleton.AllGameDatas.ToList());
         _candidateGameDatas = matchGameDatas;
 
         return matchGameDatas;

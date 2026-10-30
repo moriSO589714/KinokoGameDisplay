@@ -1,6 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
-using System.Linq.Expressions;
+using System.Linq;
 
 public class SetGameBoxs
 {
@@ -18,7 +18,7 @@ public class SetGameBoxs
     public async UniTask SetAllGameBoxfromLocal()
     {
         await UniTask.RunOnThreadPool(_gameDataManager.LoadGameDataFromJsons);
-        List<GameData> allGameDatas = _gameDatasSingleton.AllGameDatas;
+        List<GameData> allGameDatas = _gameDatasSingleton.AllGameDatas.ToList();
         FilterCondition currentConditions = _gameDatasSingleton.CurrentFilterCondition;
 
         List<GameData> displayGameDatas = allGameDatas;
@@ -36,7 +36,7 @@ public class SetGameBoxs
     public async UniTask SetAllGameBoxfromNet()
     {
         await UniTask.RunOnThreadPool(() => _gameDataManager.LoadGameDataFromSpSt(true));
-        List<GameData> allGameDatas = _gameDatasSingleton.AllGameDatas;
+        List<GameData> allGameDatas = _gameDatasSingleton.AllGameDatas.ToList();
         FilterCondition currentConditions = _gameDatasSingleton.CurrentFilterCondition;
 
         List<GameData> displayGameDatas = allGameDatas;

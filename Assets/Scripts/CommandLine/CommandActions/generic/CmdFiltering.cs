@@ -38,7 +38,7 @@ public class CmdFiltering
         _currentFilterCondition.GameDevs.Add(new List<string>());
 
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        List<GameData> allGameDatas = gameDatasSingleton.AllGameDatas;
+        List<GameData> allGameDatas = gameDatasSingleton.AllGameDatas.ToList();
 
         _filteringCategoryWec = WECLibCreater.CreateLibFromStrList(_currentFilterCondition._filteringCategory.ToList(), "");
         _titleWec = WECLibCreater.CreateLibFromStrList(allGameDatas.Select(x => x.GameTitle).ToList(), "");

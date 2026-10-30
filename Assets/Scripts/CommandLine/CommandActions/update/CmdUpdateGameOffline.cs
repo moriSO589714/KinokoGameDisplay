@@ -16,8 +16,8 @@ public class CmdUpdateGameOffline : CmdAct
         base.FirstCall();
 
         GameDatasSingleton gameDatasSingleton = GameDatasSingleton.Instance;
-        _allGameDatas = gameDatasSingleton.AllGameDatas;
-        _idLib = CreateLibFromGameDatas.CreateGameIdLib(_allGameDatas);        
+        _allGameDatas = gameDatasSingleton.AllGameDatas.ToList();
+        _idLib = CreateLibFromGameDatas.CreateGameIdLib(_allGameDatas.ToList());        
         _cmdSceneManager.InputFieldManager.ChangeAction(SelectGame);
         _cmdSceneManager.OutPutManager.SendLogMessage("アップデートするゲームのIDを送信してください", OutPutTextLogColorSets.SystemDefault);
         _ctsForUpdate = new CancellationTokenSource();
