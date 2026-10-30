@@ -42,6 +42,7 @@ public class WatchingGameDlCueForUI : MonoBehaviour
             if(gameDlProgress.NowPercentage != _lastProgressPercentage)
             {
                 UpdateProgressInPercentage(gameDlProgress.NowPercentage);
+                _lastProgressPercentage = gameDlProgress.NowPercentage;
             }
         }
         else
