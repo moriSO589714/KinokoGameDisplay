@@ -20,7 +20,6 @@ public class CheckUpdatePanel : UIPanel
         //デリゲートの設定
         _closeMrk.ClickAct = OnCloseProc;
         _yesButton.ClickAct = AddGameUpdateTask;
-        _noButton.ClickAct = _startGameAct;
     }
 
     public void SetGameData(GameData gameData, GameDlCue gameDlCue, WatchingGameDlCueForUI watchingGameDlCueForUI, GameStartButton gameStartButton, Action startGameAct)
@@ -30,6 +29,7 @@ public class CheckUpdatePanel : UIPanel
         _watchingGameDlCueForUI = watchingGameDlCueForUI;
         _currentGameStartuButton = gameStartButton;
         _startGameAct = startGameAct;
+        _noButton.ClickAct = _startGameAct;
     }
 
     private void AddGameUpdateTask()
