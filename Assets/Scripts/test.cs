@@ -18,7 +18,7 @@ public class test : MonoBehaviour
 
     void Start()
     {
-        Debug.Log("end");
+
     }
 
     public void TestMethod()

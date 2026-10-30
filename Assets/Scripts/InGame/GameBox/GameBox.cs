@@ -56,8 +56,12 @@ public class GameBox : Box
 
     private void InstantiateLoadingAnimPref()
     {
-        _instantiatedAnimObj = Instantiate(_loadingAnimPref);
-        _instantiatedAnimObj.GetComponent<LoadingSquare>().ChangeParent(GameImage.gameObject);
+        //既に生成されている場合は生成しない
+        if(_instantiatedAnimObj == null)
+        {
+            _instantiatedAnimObj = Instantiate(_loadingAnimPref);
+            _instantiatedAnimObj.GetComponent<LoadingSquare>().ChangeParent(GameImage.gameObject);
+        }
     }
 
     public void SetStartButtonAct(Action<GameData ,GameStartButton> clickStartButtonAct)

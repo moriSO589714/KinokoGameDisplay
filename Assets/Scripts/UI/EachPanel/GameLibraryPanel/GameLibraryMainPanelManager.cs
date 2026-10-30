@@ -95,8 +95,11 @@ public class GameLibraryMainPanelManager : MonoBehaviour
 
     private void InstantiateLoadingAnim()
     {
-        _instantiatedLoadingAnim = Instantiate(_loadingAnimPref);
-        _instantiatedLoadingAnim.GetComponent<LoadingSquare>().ChangeParent(_thumbnail.gameObject);
+        if(_instantiatedLoadingAnim == null)
+        {
+            _instantiatedLoadingAnim = Instantiate(_loadingAnimPref);
+            _instantiatedLoadingAnim.GetComponent<LoadingSquare>().ChangeParent(_thumbnail.gameObject);        
+        }
     }
 
     //ゲームデータが入れ替わる際の終了処理(_currentGameDataを入れ替える前に実行する)
