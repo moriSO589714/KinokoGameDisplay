@@ -11,7 +11,6 @@ public class CheckUpdatePanel : UIPanel
     private GameDlCue _gameDlCue = null;
     private WatchingGameDlCueForUI _watchingGameDlCueForUI = null;
     private GameStartButton _currentGameStartuButton;
-    private Action _startGameAct;
 
     public override void InitPanel()
     {
@@ -27,9 +26,11 @@ public class CheckUpdatePanel : UIPanel
         _updateGameData = gameData;
         _gameDlCue = gameDlCue;
         _watchingGameDlCueForUI = watchingGameDlCueForUI;
-        _currentGameStartuButton = gameStartButton;
-        _startGameAct = startGameAct;
-        _noButton.ClickAct = _startGameAct;
+        _currentGameStartuButton = gameStartButton;       
+        _noButton.ClickAct = () =>
+            { startGameAct.Invoke();
+                OnCloseProc();
+            };
     }
 
     private void AddGameUpdateTask()
