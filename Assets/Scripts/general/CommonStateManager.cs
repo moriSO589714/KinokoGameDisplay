@@ -22,9 +22,6 @@ public class CommonStateManager : BasedSingletonInMono<CommonStateManager>
     [HideInInspector] public SceneStates _currentState { get; private set; }
     [HideInInspector] public PanelStates _currentPanelState { get; private set; }
 
-    //ステート切り替え時に実行するメソッド(通常終了処理が記述される)
-    private List<Func<CancellationToken, UniTask>> _onChangeFuncs = new();
-
     //パネルを表示させる際に実行するメソッド
     private List<Func<CancellationToken, UniTask>> _inPanelFunc = new();
     private List<UIPanel> _currentDisplayPanel = new List<UIPanel>();
@@ -39,8 +36,6 @@ public class CommonStateManager : BasedSingletonInMono<CommonStateManager>
         _inPanelFunc.Clear();
         _outPanelFunc.Clear();
 
-        //現在のステートの終了処理をする。
-        await UniTask.WhenAll(_onChangeFuncs.Select(f => f(cts.Token)));
         //パネルステートの初期化処理を行う
         List<UIPanel> copyedCurrentPanels = new List<UIPanel>(_currentDisplayPanel);
         foreach(UIPanel panel in copyedCurrentPanels)
@@ -51,7 +46,6 @@ public class CommonStateManager : BasedSingletonInMono<CommonStateManager>
         
         //タスクの破棄
         cts.Cancel();
-        _onChangeFuncs = new();
 
         //シーン遷移を伴うなら、シーンを遷移させる（シーン遷移はここ以外から行わない）
         switch (state)
@@ -95,11 +89,6 @@ public class CommonStateManager : BasedSingletonInMono<CommonStateManager>
         }
 
         cts.Cancel();
-    }
-
-    public void AddOnChangeFunc(Func<CancellationToken, UniTask> func)
-    {
-        _onChangeFuncs.Add(func);
     }
 
     public void AddInPanelFunc(Func<CancellationToken, UniTask> func)

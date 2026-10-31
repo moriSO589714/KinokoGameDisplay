@@ -18,6 +18,7 @@ public class MainUIManager : MonoBehaviour
     [SerializeField] private UIActBase _optionDownTab;
     [SerializeField] private UIActBase _sortDownTab;
     [SerializeField] private UIActBase _reloadButton;
+    [SerializeField] private UIActBase _softwareCloseButton;
     [SerializeField] private GameObject _canvas;
 
     [SerializeField] private UIPanel _onNetPanel;
@@ -54,6 +55,10 @@ public class MainUIManager : MonoBehaviour
 
         //ソートボタンのデリゲート設定====================================================
         _sortDownTab.ClickAct = () => CreatePanel(_sortPanel.gameObject);
+        //================================================================================
+
+        //ソフトウェアを終了するボタンのデリゲート設定====================================
+        _softwareCloseButton.ClickAct = EndThisSoftware.DoEnd;
         //================================================================================
 
         //マウススクロールの割り当て======================================================
