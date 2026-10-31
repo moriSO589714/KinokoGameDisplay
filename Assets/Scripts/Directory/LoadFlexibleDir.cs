@@ -29,7 +29,7 @@ public class LoadFlexibleDir
         if(flexibleDirs == null)
         {
             flexibleDirs = new FlexibleDirs();
-            if (File.Exists(jsonFilePath))
+            if (!File.Exists(jsonFilePath))
             {
                 needNewDefinedDataPath = true;
             }
