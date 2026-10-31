@@ -7,9 +7,11 @@ using System.IO;
 /// </summary>
 public class LoadFlexibleDir
 {
+
     //jsonファイルからDirectoryPathsに各フォルダのパスをセットする
     public void SetFlexibleDirByJson()
     {
+        bool needNewDefinedDataPath = false;
         AllDirs dirPaths = AllDirs.GetInstance();
         FlexibleDirs flexibleDirs = null;
         //パスが記載されたjsonファイルのパスを取得する
@@ -27,8 +29,14 @@ public class LoadFlexibleDir
         if(flexibleDirs == null)
         {
             flexibleDirs = new FlexibleDirs();
-            //読み取れなかった場合はデフォルト値でjsonファイルを作成する
-            JSONTools.SerializeJson<FlexibleDirs>( flexibleDirs, dirPaths.DefinedDataPath);
+            if (File.Exists(jsonFilePath))
+            {
+                needNewDefinedDataPath = true;
+            }
+            else
+            {
+                UnityEngine.Debug.LogError("DefinedDataファイルが破損しているため、既定値での起動を行います");
+            }
         }
 
         //typeof演算子を使い、System.Type(型情報)としてクラスを取得、GetFields()でフィールドを取得する。
@@ -61,6 +69,18 @@ public class LoadFlexibleDir
         }
 
         CheckDirsExist(dirPaths);
+        if (needNewDefinedDataPath)
+        {
+            //読み取れなかった場合はデフォルト値でjsonファイルを作成する
+            try
+            {
+                JSONTools.SerializeJson<FlexibleDirs>(flexibleDirs, dirPaths.DefinedDataPath);    
+            }
+            catch (Exception ex) 
+            {
+                UnityEngine.Debug.LogException(ex);
+            }
+        }
     }
 
     /// <summary>
