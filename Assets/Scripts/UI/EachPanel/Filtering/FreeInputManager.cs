@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,6 +19,8 @@ public class FreeInputManager : MonoBehaviour
     private Action<string> _sendInputValue;
     private Action _nextSelectBox;
     private Action _previousSelectBox;
+
+    private bool _isRegisterSelectCandidateAct = false;
 
     private void Awake()
     {
@@ -128,18 +129,27 @@ public class FreeInputManager : MonoBehaviour
         //生成
         _candidateBoxManager.InstCandidateBoxs(estimateWords, createPos);
 
-        //入力の割り当て
-        _monitorPlayerInput.TabButtonAct += _nextSelectBox;
-        _monitorPlayerInput.DownArrowAct += _nextSelectBox;
-        _monitorPlayerInput.UpArrowAct += _previousSelectBox;
+        if (!_isRegisterSelectCandidateAct)
+        {
+            //入力の割り当て
+            _monitorPlayerInput.TabButtonAct += _nextSelectBox;
+            _monitorPlayerInput.DownArrowAct += _nextSelectBox;
+            _monitorPlayerInput.UpArrowAct += _previousSelectBox;
+            _isRegisterSelectCandidateAct = true;
+        }
     }
 
     private void ClearBox()
     {
         _candidateBoxManager.ClearBoxs();
-        _monitorPlayerInput.TabButtonAct -= _nextSelectBox;
-        _monitorPlayerInput.DownArrowAct -= _nextSelectBox;
-        _monitorPlayerInput.UpArrowAct -= _previousSelectBox;
+
+        if (_isRegisterSelectCandidateAct)
+        {
+            _monitorPlayerInput.TabButtonAct -= _nextSelectBox;
+            _monitorPlayerInput.DownArrowAct -= _nextSelectBox;
+            _monitorPlayerInput.UpArrowAct -= _previousSelectBox;
+            _isRegisterSelectCandidateAct = false;
+        }
     }
 
     /// <summary>

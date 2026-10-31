@@ -35,7 +35,7 @@ public class CmdInputFieldManager : MonoBehaviour
     private Action _nextSelectBox;
     private Action _previousSelectBox;
 
-    private bool _isRegisterCandidateBox = false;
+    private bool _isRegisterSelectCandidateAct = false;
 
     private void Awake()
     {
@@ -152,12 +152,12 @@ public class CmdInputFieldManager : MonoBehaviour
     {
         _candidateBoxManager.InstCandidateBoxs(estimateWords, _candidateStartPos);
 
-        if (!_isRegisterCandidateBox)
+        if (!_isRegisterSelectCandidateAct)
         {
             _monitorPlayerInput.TabButtonAct += _nextSelectBox;
             _monitorPlayerInput.UpArrowAct += _nextSelectBox;
             _monitorPlayerInput.DownArrowAct += _previousSelectBox;
-            _isRegisterCandidateBox = true;
+            _isRegisterSelectCandidateAct = true;
         }
     }
 
@@ -165,12 +165,12 @@ public class CmdInputFieldManager : MonoBehaviour
     {
         _candidateBoxManager.ClearBoxs();
 
-        if (_isRegisterCandidateBox)
+        if (_isRegisterSelectCandidateAct)
         {
             _monitorPlayerInput.TabButtonAct -= _nextSelectBox;
             _monitorPlayerInput.UpArrowAct -= _nextSelectBox;
             _monitorPlayerInput.DownArrowAct -= _previousSelectBox;
-            _isRegisterCandidateBox = false;
+            _isRegisterSelectCandidateAct = false;
         }
     }
 
