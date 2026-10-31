@@ -21805,7 +21805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _boxInterval: 300
-  _scrollWidth: 30
+  _scrollWidth: 60
   _gameBoxPref: {fileID: 4710865231807609124, guid: 45a6cabb05f3ad440b5e1fd7e984fd51, type: 3}
   _checkDlPanel: {fileID: 7976298248583811930}
   _checkUpdataPanel: {fileID: 1433006261}
