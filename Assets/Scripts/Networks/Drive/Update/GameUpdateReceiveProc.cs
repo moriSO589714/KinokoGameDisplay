@@ -10,7 +10,7 @@ public class GameUpdateReceiveProc : GameDlProc
 
     protected override LastGameDLState CheckLastStatus(string gameID, string tempSliceGamePath)
     {
-        //もしtemppSliceGamePathに前回の一時ファイルが残っていたら削除する
+        //もしtempSliceGamePathに前回の一時ファイルが残っていたら削除する
         string[] files = Directory.GetFiles(tempSliceGamePath);
         foreach(string path in files)
         {

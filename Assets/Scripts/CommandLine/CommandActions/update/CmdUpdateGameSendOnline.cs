@@ -112,7 +112,7 @@ public class CmdUpdateGameSendOnline : CmdActForUseNetwork
         //ゲームがオンラインで追加されたかを確認する
         if(matchGameData.Status == GameStatus.ByLocal)
         {
-            _cmdSceneManager.OutPutManager.SendMessage("送信されたゲームはオフラインで追加されているため、このモードからはアップデートできません。IDを送信し直してください", OutPutTextLogColorSets.AccentDefault);
+            _cmdSceneManager.OutPutManager.SendLogMessage("送信されたゲームはオフラインで追加されているため、このモードからはアップデートできません。IDを送信し直してください", OutPutTextLogColorSets.AccentDefault);
             return;
         }
 
