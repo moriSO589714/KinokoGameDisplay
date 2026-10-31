@@ -11,9 +11,9 @@ public class LoadFlexibleDir
     public void SetFlexibleDirByJson()
     {
         AllDirs dirPaths = AllDirs.GetInstance();
-        FlexibleDirs flexibleDirs = new FlexibleDirs();
+        FlexibleDirs flexibleDirs = null;
         //パスが記載されたjsonファイルのパスを取得する
-        string jsonFilePath = new AllDirs().DefinedDataPath;
+        string jsonFilePath = dirPaths.DefinedDataPath;
         try
         {
             //jsonデータを読み取って代入
@@ -29,21 +29,34 @@ public class LoadFlexibleDir
             flexibleDirs = new FlexibleDirs();
             //読み取れなかった場合はデフォルト値でjsonファイルを作成する
             JSONTools.SerializeJson<FlexibleDirs>( flexibleDirs, dirPaths.DefinedDataPath);
-            SetFlexibleDirByJson();
-            return;
         }
 
         //typeof演算子を使い、System.Type(型情報)としてクラスを取得、GetFields()でフィールドを取得する。
-        FieldInfo[] fields = typeof(FlexibleDirs).GetFields();
-        
+        FieldInfo[] fields = typeof(FlexibleDirs).GetFields();        
 
         //FlexibleDirsから取得できたフィールドを利用し、AllDirsクラスに値を代入していく
         foreach (FieldInfo field in fields)
         {
             var targetValue = field.GetValue(flexibleDirs);
-            if (targetValue != "" || targetValue != null)
+            //値が設定されていれば代入、もしされていなければ既定値のままにしておく
+            if(targetValue != null)
             {
-                field.SetValue(dirPaths, targetValue);
+                if(targetValue is string targetStr && targetStr == "")
+                {
+                }
+                else
+                {
+                    field.SetValue(dirPaths, targetValue);
+                }
+            }
+
+            //もしfieldがPathを表す変数なのであれば、相対パスから絶対パスへの変換を行う
+            var registeredValue = field.GetValue(dirPaths);
+            var label = (FlexiblePathAttribute)Attribute.GetCustomAttribute(field, typeof(FlexiblePathAttribute));
+            if(registeredValue is string str && label != null && label.Category == FlexiblePathCategory.Path)
+            {
+                registeredValue = GameDisplayPath.FixCurrentPath(str);
+                field.SetValue(dirPaths, registeredValue);
             }
         }
 

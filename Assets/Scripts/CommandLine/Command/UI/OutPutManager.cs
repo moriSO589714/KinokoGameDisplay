@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class OutputManager : ObjectStuckPool<OutputTextBox>
 {
@@ -51,7 +50,7 @@ public class OutputManager : ObjectStuckPool<OutputTextBox>
         return outputTextBox._thisMessage;
     }
 
-    private string Output(string message,Color textColor, bool isUserMessage, string specifiedUUID = null)
+    private string Output(string message, Color textColor, bool isUserMessage, string specifiedUUID = null)
     {
         string returnUUID = "";
         if(specifiedUUID == null)

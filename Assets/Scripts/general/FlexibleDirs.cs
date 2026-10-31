@@ -5,12 +5,15 @@
 /// </summary>
 public class FlexibleDirs
 {
-    //ゲームが保存されるディレクトリ
-    public string GameFilePath = GameDisplayPath.FixCurrentPath("dd\\GFP");
+    //ゲームが保存されるディレクトリ    
+    [FlexiblePath(FlexiblePathCategory.Path)]
+    public string GameFilePath = "dd\\GFP";
     //jsonFileが保存されるディレクトリ
-    public string JsonsDirPath = GameDisplayPath.FixCurrentPath("dd\\JP");
+    [FlexiblePath(FlexiblePathCategory.Path)]
+    public string JsonsDirPath = "dd\\JP";
     //イメージ写真が保存されるディレクトリ
-    public string ImageFolderPath = GameDisplayPath.FixCurrentPath("dd\\IFP");
+    [FlexiblePath(FlexiblePathCategory.Path)]
+    public string ImageFolderPath = "dd\\IFP";
     //ゲームデータが保存されているドライブのID(最も上層)
     public string GameSavedDriveID = "1PiH-SHf8aNG2nCf3G1Yd3D2neEJCWotn";
     //スプレッドシートのID
