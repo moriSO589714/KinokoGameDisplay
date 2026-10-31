@@ -52,7 +52,7 @@ public class FileCombine
         }
 
         //既に解凍されたフォルダが指定のパスに存在した場合完全消去したうえで実行する
-        if (File.Exists(gameDataPath))
+        if (Directory.Exists(gameDataPath))
         {
             DirectoryActs.CompleteDirDelete(gameDataPath);
         }
