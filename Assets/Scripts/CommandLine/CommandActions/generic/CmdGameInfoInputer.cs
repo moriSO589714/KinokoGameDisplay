@@ -51,7 +51,7 @@ public class CmdGameInfoInputer
             (new Dictionary<string, int> {
                         { CmdAddGameCategory.tags.ToString(), 0},
                         { CmdAddGameCategory.softwaretype.ToString(), 1},
-                        { CmdAddGameCategory.developpers.ToString(), 2},
+                        { CmdAddGameCategory.developers.ToString(), 2},
                         { CmdAddGameCategory.imagepath.ToString(), 3 },
                         { CmdAddGameCategory.exepath.ToString(), 4 },
                         { CmdAddGameCategory.folderpath.ToString(), 5},
@@ -76,7 +76,7 @@ public class CmdGameInfoInputer
             $"\n・{CmdAddGameCategory.folderpath}:{_userGamePath ?? ""}" +
             $"\n・{CmdAddGameCategory.exepath}:{_currentGameData?.GameExeName}" +
             $"\n・{CmdAddGameCategory.imagepath}:{_userImagePath ?? ""}" +
-            $"\n・{CmdAddGameCategory.developpers}:{MergeArray(_currentGameData?.GameDevelopper)}" +
+            $"\n・{CmdAddGameCategory.developers}:{MergeArray(_currentGameData?.GameDevelopper)}" +
             $"\n・{CmdAddGameCategory.softwaretype}:{_currentGameData?.GameSoftwareType}" +
             $"\n・{CmdAddGameCategory.tags}:{MergeArray(_currentGameData?.GameTags)}", OutPutTextLogColorSets.SystemDefault
             );
@@ -159,7 +159,7 @@ public class CmdGameInfoInputer
                     Debug.LogError(e);
                 }
                 break;
-            case CmdAddGameCategory.developpers:
+            case CmdAddGameCategory.developers:
                 _sceneManager.OutPutManager.SendLogMessage("ゲームの開発者名を送信してください", OutPutTextLogColorSets.SystemDefault);
                 _sceneManager.InputFieldManager.ChangeAction((string message) => ReceiveAddDeveroppers(message, returnStartInputData), _devsLib);
                 break;
@@ -295,7 +295,7 @@ public enum CmdAddGameCategory
     folderpath,
     exepath,
     imagepath,
-    developpers,
+    developers,
     softwaretype,
     tags,
 }
