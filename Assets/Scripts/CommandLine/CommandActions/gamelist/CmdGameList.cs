@@ -22,6 +22,7 @@ public class CmdGameList : CmdAct
         {
             _cmdSceneManager.OutPutManager.SendLogMessage("一致するゲームは存在しません", OutPutTextLogColorSets.SystemDefault);
             FirstCall();
+            return;
         }
 
         string resultReport = $"一致するゲームが{matchGameDatas.Count}件存在します";
