@@ -33,6 +33,9 @@ public class MainUIManager : MonoBehaviour
 
     public async UniTask InitMainUI()
     {
+        //FPSを固定する
+        Application.targetFrameRate = 30;
+
         CommonStateManager commonStateManager = CommonStateManager.Instance;
 
         //ソフトウェア起動時に必要なロードを行う==========================================
