@@ -33,6 +33,9 @@ public class MainUIManager : MonoBehaviour
 
     public async UniTask InitMainUI()
     {
+        //バージョン通知
+        Debug.Log($"このソフトウェアのバージョンは{VersionManager.CurrentVersion}です");
+
         //FPSを固定する
         Application.targetFrameRate = 30;
 

@@ -18,6 +18,7 @@ public class CmdActForUseNetwork : CmdAct
         _cmdSceneManager.InputFieldManager._endModeAction += () => { _ctsForLoadSpreadSheet.Cancel(); };
 
         await LoadSpreadSheetData();
+        _cmdSceneManager.InputFieldManager._endModeAction -= () => { _ctsForLoadSpreadSheet.Cancel(); };
     }
 
     protected virtual async UniTask LoadSpreadSheetData()

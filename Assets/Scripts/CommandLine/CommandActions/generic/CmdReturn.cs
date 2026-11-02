@@ -5,7 +5,7 @@
 /// </summary>
 public class CmdReturn
 {
-    public readonly string ReturnWord = "return";
+    public const string ReturnWord = "return";
     private Action ReturnAct;
 
     public CmdReturn(Action returnAct)

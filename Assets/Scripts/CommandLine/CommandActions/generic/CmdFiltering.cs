@@ -57,7 +57,7 @@ public class CmdFiltering
 
     public void WaitSendCategory(CmdReturn cmdReturn)
     {        
-        string checkSentence = $"設定する項目名を送信してください(「{cmdReturn.ReturnWord}」で1つ前に戻れます)";
+        string checkSentence = $"設定する項目名を送信してください(「{CmdReturn.ReturnWord}」で1つ前に戻れます)";
         foreach(string category in _currentFilterCondition._filteringCategory)
         {
             string appendVal = $"\n・{category}：{_currentFilterCondition.ReturnValueForCategory(category)}";

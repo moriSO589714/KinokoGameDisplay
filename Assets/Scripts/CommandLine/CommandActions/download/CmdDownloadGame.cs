@@ -172,7 +172,7 @@ public class CmdDownloadGame : CmdActForUseNetwork
         WordEmtCell errorTitleWEC = CreateLibFromGameDatas.CreateGameIdLib(errorTasks.Select(errorTask => errorTask.Task.TaskInstance.GameData).ToList());
         _cmdSceneManager.InputFieldManager.ChangeAction
             ((string message) => RecoveryError(message, errorTasks, endThisMode), errorTitleWEC);
-        _cmdSceneManager.OutPutManager.SendLogMessage($"エラーが発生したゲームのIDを送信することで回復処理を実行できます。\n「{endThisMode.ReturnWord}」を送信することでコマンド受信モードに戻ります。", OutPutTextLogColorSets.AccentDefault);
+        _cmdSceneManager.OutPutManager.SendLogMessage($"エラーが発生したゲームのIDを送信することで回復処理を実行できます。\n「{CmdReturn.ReturnWord}」を送信することでコマンド受信モードに戻ります。", OutPutTextLogColorSets.AccentDefault);
         return;
     }
 

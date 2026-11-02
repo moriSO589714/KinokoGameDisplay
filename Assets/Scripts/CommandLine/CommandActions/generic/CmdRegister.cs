@@ -54,7 +54,7 @@ public static class CmdRegister
             List<string> newList = new List<string>(formerList);
             newList.Remove(message);
             registerAct(newList);
-            return ($"{message}を削除しました。続けて操作可能です。項目選択に戻る場合は「{new CmdReturn(null).ReturnWord}」を送信してください", OutPutTextLogColorSets.SystemDefault);
+            return ($"{message}を削除しました。続けて操作可能です。項目選択に戻る場合は「{CmdReturn.ReturnWord}」を送信してください", OutPutTextLogColorSets.SystemDefault);
         }
 
         List<string> reNewList = new List<string>();
@@ -64,7 +64,7 @@ public static class CmdRegister
         }
         reNewList.Add(message);
         registerAct(reNewList);
-        return ($"{message}を登録しました。続けて操作可能です。項目選択に戻る場合は「{new CmdReturn(null).ReturnWord}」を送信してください", OutPutTextLogColorSets.SystemDefault);
+        return ($"{message}を登録しました。続けて操作可能です。項目選択に戻る場合は「{CmdReturn.ReturnWord}」を送信してください", OutPutTextLogColorSets.SystemDefault);
     }
 
     /// <summary>
@@ -94,7 +94,7 @@ public static class CmdRegister
             if(targetVal == message)
             {
                 isRemoveValue = true;
-                systemMessage = $"{message}を削除しました。続けて操作可能です。項目選択に戻る場合は「{new CmdReturn(null).ReturnWord}」を送信してください";
+                systemMessage = $"{message}を削除しました。続けて操作可能です。項目選択に戻る場合は「{CmdReturn.ReturnWord}」を送信してください";
                 continue;
             }
 
@@ -105,7 +105,7 @@ public static class CmdRegister
         if (!isRemoveValue)
         {
             singleList.Add(message);
-            systemMessage = $"{message}を登録しました。続けて操作可能です。項目選択に戻る場合は「{new CmdReturn(null).ReturnWord}」を送信してください";
+            systemMessage = $"{message}を登録しました。続けて操作可能です。項目選択に戻る場合は「{CmdReturn.ReturnWord}」を送信してください";
         }
 
         //多次元リストに再形成

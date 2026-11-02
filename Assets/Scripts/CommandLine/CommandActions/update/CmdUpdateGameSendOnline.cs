@@ -84,7 +84,7 @@ public class CmdUpdateGameSendOnline : CmdActForUseNetwork
 
     private void SelectGame(string message)
     {
-        if (message == new CmdReturn().ReturnWord)
+        if (message == CmdReturn.ReturnWord)
         {
             ReturnCmdReceiveMode();
             return;

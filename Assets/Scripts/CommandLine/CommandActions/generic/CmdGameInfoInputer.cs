@@ -70,7 +70,7 @@ public class CmdGameInfoInputer
     {
         _sceneManager.InputFieldManager.ChangeAction((string message) => SwitchInputContent(message, returnCmdReceive), _categoryWec);
         _sceneManager.OutPutManager.SendLogMessage
-            ($"設定する項目名を送信してください。({returnCmdReceive.ReturnWord}で1つ前に戻れます)" +
+            ($"設定する項目名を送信してください。({CmdReturn.ReturnWord}で1つ前に戻れます)" +
             $"\n・{CmdAddGameCategory.title}:{_currentGameData?.GameTitle}" +
             $"\n・{CmdAddGameCategory.description}:{_currentGameData?.GameDescription}" +
             $"\n・{CmdAddGameCategory.folderpath}:{_userGamePath ?? ""}" +
@@ -130,7 +130,7 @@ public class CmdGameInfoInputer
                 }
                 break;
             case CmdAddGameCategory.exepath:
-                _sceneManager.OutPutManager.SendLogMessage("ゲームが入っているフォルダのパスを送信してください", OutPutTextLogColorSets.SystemDefault);
+                _sceneManager.OutPutManager.SendLogMessage("実行ファイルのパスを送信してください", OutPutTextLogColorSets.SystemDefault);
                 try
                 {
                     ExtensionFilter filter = new ExtensionFilter("All File", "*");
