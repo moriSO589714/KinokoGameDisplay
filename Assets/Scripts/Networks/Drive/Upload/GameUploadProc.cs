@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class GameUploadProc
 {
-    private readonly long _onePartDivideSize = 3000000;
+    public const long OnePartDivideSize = 3000000;
     //アップロード時の最大データサイズ(圧縮時)。単位はbyte
     private readonly long limitUploadSize = 3221225472;
 
@@ -158,7 +158,7 @@ public class GameUploadProc
         }
 
         //ゲームデータの分割を行う
-        fileSpliting.DivideZipFile(_onePartDivideSize, zipFilePath, tempSlicedGamePath);
+        fileSpliting.DivideZipFile(OnePartDivideSize, zipFilePath, tempSlicedGamePath);
 
         //分割したゲームデータのパスをリストで取得
         string[] uploadFilesPaths = Directory.GetFiles(tempSlicedGamePath);
