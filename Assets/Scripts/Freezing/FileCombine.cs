@@ -11,9 +11,8 @@ public class FileCombine
     /// </summary>
     /// <param name="splitedFilesPath">結合されるファイル群が置かれているディレクトリのパス</param>
     /// <param name="gameDataPath">完成したフォルダを置くパス</param>
-    public void MergeSplitedFile(string tempGamePathForDl, string gameDataPath)
-    {
-        string slicedGamePath = CreateDirPath.TempSlicedGamePathForDl(tempGamePathForDl: tempGamePathForDl);
+    public void MergeSplitedFile(string slicedGamePath, string onZipFileDir, string gameDataPath)
+    {        
         //対象ディレクトリ内のファイルのパスを取得してくる
         string[] slicedFiles = Directory.GetFiles(slicedGamePath);
 
@@ -38,9 +37,8 @@ public class FileCombine
         long splitedFileNum = targetDLData.SplitFileNum;
 
         //結合後にファイルを置くパスを生成
-        string inZipDirPath = CreateDirPath.InZipDirForDl(tempGamePathForDl: tempGamePathForDl);
-        DirectoryActs.CreateAndCheckDir(inZipDirPath);
-        string margedFilePath = CreateDirPath.ZipFilePathForDl(inZipDir: inZipDirPath, gameDirName: dlFileName);
+        DirectoryActs.CreateAndCheckDir(onZipFileDir);
+        string margedFilePath = CreateDirPath.ZipFilePathForDl(inZipDir: onZipFileDir, gameDirName: dlFileName);
         //データを結合する処理
         using (FileStream outFs = new FileStream(margedFilePath, FileMode.Create,FileAccess.Write))
         {

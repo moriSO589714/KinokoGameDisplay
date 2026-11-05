@@ -268,7 +268,8 @@ public class GameDlProc
     protected virtual void MoveActualFolder(string tempGameDLPath, string newGamePath, string gameId)
     {
         //保存したファイル群をマージする(FileCombineに不足ファイルが合った際に呼ぶ処理を登録できる)
-        new FileCombine().MergeSplitedFile(tempGameDLPath, newGamePath);
+        new FileCombine().MergeSplitedFile
+            (CreateDirPath.TempSlicedGamePathForDl(tempGameDLPath),CreateDirPath.InZipDirForDl(tempGameDLPath), newGamePath);
 
         GameData.Status = GameStatus.Downloaded;
         string thisGameJsonPath = CreateDirPath.GameJsonPath(savedJsonsPath: _allDirs.JsonsDirPath, gameId: gameId);
