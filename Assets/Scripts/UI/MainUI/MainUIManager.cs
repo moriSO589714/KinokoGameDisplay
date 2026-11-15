@@ -36,6 +36,8 @@ public class MainUIManager : MonoBehaviour
         //バージョン通知
         Debug.Log($"このソフトウェアのバージョンは{VersionManager.CurrentVersion}です");
 
+        //Vsyncを切る
+        QualitySettings.vSyncCount = 0;
         //FPSを固定する
         Application.targetFrameRate = 30;
 
