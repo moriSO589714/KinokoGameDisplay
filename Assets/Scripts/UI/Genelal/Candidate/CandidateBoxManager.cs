@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
@@ -17,6 +18,7 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
     private int _currentPageIndex = -1;
 
     public int _currentSelectBoxIndex { get; private set; } = -1;
+    public Action RegisterSelected;
 
     //マネージャーの初期化処理
     private void Init()
@@ -100,6 +102,14 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
         MovePage(move);
     }
 
+    private void FocusBox(CandidateBox box)
+    {
+        //インデックス値の取得
+        int index = _activeStuckPool.IndexOf(box);
+        //選択中に変更する
+        IdentificationSelectBox(index);
+    }
+
     /// <summary>
     /// 現在選択中のboxに割り当てられているテキストを返す
     /// </summary>
@@ -137,7 +147,7 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
                 //プールのボックスが不足している場合はインスタンスする
                 targetBox = InstCandidateBox();
             }
-            targetBox.SetLabel(page[i]);
+            targetBox.Set(page[i], FocusBox, RegisterSelected);
 
             //生成したラベルを正しい位置に移動させる
             Vector2 createPos = new Vector2();
@@ -244,6 +254,19 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
 
         _activeStuckPool[nextSelect].SelectThis();
         _currentSelectBoxIndex = nextSelect;
+    }
+
+    private void IdentificationSelectBox(int boxIndex)
+    {
+        //選択されるボックスのインデックスが現在表示しているページに収まらない場合
+        if(boxIndex >= _pages[_currentPageIndex].Count)
+        {
+            Debug.LogError("指定のインデックス値は現在表示しているページに収まっていません");
+            return;
+        }
+
+        _activeStuckPool[boxIndex].SelectThis();
+        _currentSelectBoxIndex = boxIndex;
     }
 
     private int GetDirection(bool booleanDirection)

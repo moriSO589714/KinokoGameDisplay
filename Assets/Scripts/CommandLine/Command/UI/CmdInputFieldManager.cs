@@ -39,6 +39,7 @@ public class CmdInputFieldManager : MonoBehaviour
 
     private void Awake()
     {
+        _candidateBoxManager.RegisterSelected = ReflectCandidiateValue;
         _nextSelectBox = () => _candidateBoxManager.MovePerSelectBox(true);
         _previousSelectBox = () => _candidateBoxManager.MovePerSelectBox(false);
 
