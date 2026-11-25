@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Cysharp.Threading.Tasks;
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,6 +36,7 @@ public class CmdInputFieldManager : MonoBehaviour
     private WordEstimater _currentWordEstimater;
     private Action _nextSelectBox;
     private Action _previousSelectBox;
+    private CancellationTokenSource _endEditsCts;
 
     private bool _isRegisterSelectCandidateAct = false;
 
@@ -79,7 +82,8 @@ public class CmdInputFieldManager : MonoBehaviour
 
     public void OnValueChange()
     {
-        if (_isWordEstimateActive == false) return;
+        CancelEndEdit();
+        if (_isWordEstimateActive == false) return;        
 
         string inputTxt = _myInputField.text;
         if(_recordLastInput != inputTxt)
@@ -104,6 +108,21 @@ public class CmdInputFieldManager : MonoBehaviour
 
     public void OnEndEdit()
     {
+        CancelEndEdit();
+        _endEditsCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
+        WhenEndEdit().Forget();
+    }
+    private void CancelEndEdit()
+    {
+        _endEditsCts?.Cancel();
+        _endEditsCts?.Dispose();
+        _endEditsCts = null;
+    }
+    private async UniTask WhenEndEdit()
+    {
+        //クリック終了時に判定しているイベント系を消さないように、クリックが離されるまで待機させる
+        bool canceled = await UniTask.WaitUntil(() => !Input.GetMouseButton(0), PlayerLoopTiming.LastUpdate, cancellationToken: _endEditsCts.Token).SuppressCancellationThrow();
+        if (canceled) return;
         ClearCandidateBox();
     }
 
