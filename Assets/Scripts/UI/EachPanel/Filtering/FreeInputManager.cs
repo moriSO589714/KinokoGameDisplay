@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Cysharp.Threading.Tasks;
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,11 +21,13 @@ public class FreeInputManager : MonoBehaviour
     private Action<string> _sendInputValue;
     private Action _nextSelectBox;
     private Action _previousSelectBox;
+    private CancellationTokenSource _endEditsCts;
 
     private bool _isRegisterSelectCandidateAct = false;
 
     private void Awake()
     {
+        _candidateBoxManager.RegisterSelected = RefrelctCandidateTxt;
         _freeInputEnterController = new FreeInputEnterController(RegisterInput, RefrelctCandidateTxt, _candidateBoxManager);
         _myFieldRectTransform = _myInputField.GetComponent<RectTransform>();
 
@@ -70,6 +74,20 @@ public class FreeInputManager : MonoBehaviour
     /// </summary>
     public void OnEndEdit()
     {
+        CancelEndEdit();
+        _endEditsCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
+        WhenEndEdit().Forget();
+    }
+    private void CancelEndEdit()
+    {
+        _endEditsCts?.Cancel();
+        _endEditsCts?.Dispose();
+        _endEditsCts = null;
+    }
+    private async UniTask WhenEndEdit()
+    {
+        bool canceled = await UniTask.WaitUntil(() => !Input.GetMouseButton(0), PlayerLoopTiming.LastUpdate, cancellationToken: _endEditsCts.Token).SuppressCancellationThrow();
+        if (canceled) return;
         ClearBox();
     }
 
