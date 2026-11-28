@@ -812,6 +812,7 @@ GameObject:
   - component: {fileID: 109513527}
   - component: {fileID: 109513526}
   - component: {fileID: 109513525}
+  - component: {fileID: 109513528}
   m_Layer: 5
   m_Name: LabelField
   m_TagString: Untagged
@@ -855,6 +856,7 @@ MonoBehaviour:
   _whenEmptyDisplay: {fileID: 274460225}
   _fieldMargin: {x: 16.4, y: 24.4}
   _labelSpacing: {x: 9.35, y: 39.2}
+  _targetInputField: {fileID: 2040768546}
 --- !u!114 &109513526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -893,6 +895,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 109513523}
   m_CullTransparentMesh: 1
+--- !u!114 &109513528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109513523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 109513525}
+          m_TargetAssemblyTypeName: LabelFieldManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &114436068
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3967,6 +3998,7 @@ GameObject:
   - component: {fileID: 451279402}
   - component: {fileID: 451279401}
   - component: {fileID: 451279403}
+  - component: {fileID: 451279404}
   m_Layer: 5
   m_Name: LabelField
   m_TagString: Untagged
@@ -4048,6 +4080,36 @@ MonoBehaviour:
   _whenEmptyDisplay: {fileID: 949268186}
   _fieldMargin: {x: 16.4, y: 24.4}
   _labelSpacing: {x: 9.35, y: 39.2}
+  _targetInputField: {fileID: 133738158}
+--- !u!114 &451279404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451279399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 451279403}
+          m_TargetAssemblyTypeName: LabelFieldManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &457020357
 GameObject:
   m_ObjectHideFlags: 0
@@ -4217,7 +4279,6 @@ GameObject:
   - component: {fileID: 464182785}
   - component: {fileID: 464182790}
   - component: {fileID: 464182789}
-  - component: {fileID: 464182788}
   - component: {fileID: 464182787}
   - component: {fileID: 464182786}
   m_Layer: 5
@@ -4323,51 +4384,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!61 &464182788
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 464182784}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.036939144, y: 0.012959003}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 20.048717, y: 3.6693687}
-  m_EdgeRadius: 0
 --- !u!114 &464182789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7481,6 +7497,7 @@ GameObject:
   - component: {fileID: 817727847}
   - component: {fileID: 817727846}
   - component: {fileID: 817727845}
+  - component: {fileID: 817727848}
   m_Layer: 5
   m_Name: LabelField
   m_TagString: Untagged
@@ -7524,6 +7541,7 @@ MonoBehaviour:
   _whenEmptyDisplay: {fileID: 721199570}
   _fieldMargin: {x: 16.4, y: 24.4}
   _labelSpacing: {x: 9.35, y: 39.2}
+  _targetInputField: {fileID: 1955444458}
 --- !u!114 &817727846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7562,6 +7580,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 817727843}
   m_CullTransparentMesh: 1
+--- !u!114 &817727848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817727843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 817727845}
+          m_TargetAssemblyTypeName: LabelFieldManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &827247449
 GameObject:
   m_ObjectHideFlags: 0
@@ -8161,7 +8208,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -11034,7 +11081,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -14138,6 +14185,7 @@ GameObject:
   - component: {fileID: 1579610932}
   - component: {fileID: 1579610931}
   - component: {fileID: 1579610930}
+  - component: {fileID: 1579610933}
   m_Layer: 5
   m_Name: LabelField
   m_TagString: Untagged
@@ -14181,6 +14229,7 @@ MonoBehaviour:
   _whenEmptyDisplay: {fileID: 0}
   _fieldMargin: {x: 16.4, y: 24.4}
   _labelSpacing: {x: 9.35, y: 39.2}
+  _targetInputField: {fileID: 1517104529}
 --- !u!114 &1579610931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14219,6 +14268,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1579610928}
   m_CullTransparentMesh: 1
+--- !u!114 &1579610933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579610928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1579610930}
+          m_TargetAssemblyTypeName: LabelFieldManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1587743030
 GameObject:
   m_ObjectHideFlags: 0
@@ -17988,7 +18066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -18894,7 +18972,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

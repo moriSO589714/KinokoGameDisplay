@@ -4,6 +4,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
 /// ラベルフィールドの管理
@@ -18,6 +20,8 @@ public class LabelFieldManager : ObjectStuckPool<Label>
     [SerializeField] private Vector2 _fieldMargin;
     //ラベル同士の間隔
     [SerializeField] private Vector2 _labelSpacing;
+    //対応するフィールド
+    [SerializeField] private InputField _targetInputField;
 
     private RectTransform _labelFieldRect;
     private float _labelHeight;
@@ -28,6 +32,16 @@ public class LabelFieldManager : ObjectStuckPool<Label>
     private void Awake()
     {
         Init();
+    }
+
+    public void OnClickField()
+    {
+        //InputFieldがクリックされた状態を模倣する。
+        var eventData = new PointerEventData(EventSystem.current)
+        {
+            button = PointerEventData.InputButton.Left
+        };
+        ExecuteEvents.Execute(_targetInputField.gameObject, eventData, ExecuteEvents.pointerClickHandler);
     }
 
     private void Init()
