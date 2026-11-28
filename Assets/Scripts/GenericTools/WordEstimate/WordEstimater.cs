@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 
 public class WordEstimater
@@ -44,6 +43,10 @@ public class WordEstimater
             string lastWord = splitInput.Last();
             candidateCells = SearchWords(lastWord, searchStartCell);
         }
+        else if(splitInput.Length == 0)//何も入力されていない場合は全ての候補を返す
+        {
+            candidateCells = _wordsLib._childCells;
+        }
         //一致する候補が見つからない場合
         if (candidateCells.Count == 0)
         {
@@ -60,7 +63,7 @@ public class WordEstimater
             List<string> candidateStrs = new List<string>();
             string beforePath = "";
             //リストの要素が1つのみであった場合リストを結合させない(_separateMarkのみになるため)
-            if (splitInput.Length != 1)
+            if (splitInput.Length > 1)
             {
                 beforePath = String.Join(_separateMark, splitInput.Take(splitInput.Length - 1).ToArray()) + _separateMark;
             }

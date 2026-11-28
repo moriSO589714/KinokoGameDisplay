@@ -7,6 +7,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,7 +19,11 @@ public class test : MonoBehaviour
 
     void Start()
     {
-
+        GameDatasSingleton gds = GameDatasSingleton.Instance;
+        List<GameData> gameDatas = gds.AllGameDatas.ToList();
+        WordEmtCell testWec = CreateLibFromGameDatas.CreateDeveropperLib(gameDatas);
+        WordEstimater wordEstimater = new WordEstimater(testWec, ",");
+        List<string> result = wordEstimater.ReturnEstimatedStrs("", 10);
     }
 
     public void TestMethod()

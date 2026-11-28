@@ -31,7 +31,7 @@ public class CmdInputFieldManager : MonoBehaviour
     [SerializeField] private Vector2 _candidateStartPos;
 
     //予測変換に利用するフィールド
-    private string _recordLastInput;
+    private string _recordLastInput = null;
     private bool _isWordEstimateActive = false;
     private WordEstimater _currentWordEstimater;
     private Action _nextSelectBox;
@@ -80,30 +80,34 @@ public class CmdInputFieldManager : MonoBehaviour
         _myInputField.text = val;
     }
 
+    public void OnClickField()
+    {
+        CancelEndEdit();
+        if (_isWordEstimateActive == false) return;
+
+        string inputTxt = _myInputField.text;
+        List<string> estimateSentenced = CreateEstimated(inputTxt);
+        if(estimateSentenced == null)
+        {
+            ClearCandidateBox();
+            return;
+        }
+        CreateCandidateBox(estimateSentenced);
+    }
+
     public void OnValueChange()
     {
         CancelEndEdit();
-        if (_isWordEstimateActive == false) return;        
+        if (_isWordEstimateActive == false) return;
 
         string inputTxt = _myInputField.text;
-        if(_recordLastInput != inputTxt)
-        {
-            _recordLastInput = inputTxt;
-            //ここのコマンド探索を行う深さの引数が定数になっちゃっているの改善
-            List<string> estimateSentenced = _currentWordEstimater.ReturnEstimatedStrs(inputTxt, 10);
-
-            //予測コマンドがヒットしない場合
-            if(estimateSentenced == null || estimateSentenced.Count == 0)
-            {
-                ClearCandidateBox();
-                return;
-            }
-            CreateCandidateBox(estimateSentenced);
-        }
-        else
+        List<string> estimateWords = CreateEstimated(inputTxt);
+        if(estimateWords == null)
         {
             ClearCandidateBox();
+            return;
         }
+        CreateCandidateBox(estimateWords);
     }
 
     public void OnEndEdit()
@@ -141,6 +145,27 @@ public class CmdInputFieldManager : MonoBehaviour
         _setCommandReceiver?.Invoke();
     }
 
+    private List<string> CreateEstimated(string inputTxt)
+    {
+        if (_recordLastInput != inputTxt)
+        {
+            _recordLastInput = inputTxt;
+            //ここのコマンド探索を行う深さの引数が定数になっちゃっているの改善
+            List<string> estimateSentenced = _currentWordEstimater.ReturnEstimatedStrs(inputTxt, 10);
+
+            //予測コマンドがヒットしない場合
+            if (estimateSentenced == null || estimateSentenced.Count == 0)
+            {
+                return null;
+            }
+            return estimateSentenced;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     private void TryAction()
     {
         if (_cmdSceneManager == null) _cmdSceneManager = CmdSceneManager.Instance;
@@ -165,7 +190,7 @@ public class CmdInputFieldManager : MonoBehaviour
     {
         ClearCandidateBox();
         _myInputField.text = "";
-        _recordLastInput = "";
+        _recordLastInput = null;
     }
 
     private void CreateCandidateBox(List<string> estimateWords)

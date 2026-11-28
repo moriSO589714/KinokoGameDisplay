@@ -1206,6 +1206,7 @@ GameObject:
   - component: {fileID: 133738159}
   - component: {fileID: 133738158}
   - component: {fileID: 133738157}
+  - component: {fileID: 133738161}
   m_Layer: 5
   m_Name: TagInputField
   m_TagString: Untagged
@@ -1391,6 +1392,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 133738155}
   m_CullTransparentMesh: 1
+--- !u!114 &133738161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133738155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 133738157}
+          m_TargetAssemblyTypeName: FreeInputManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &136247265
 GameObject:
   m_ObjectHideFlags: 0
@@ -12208,7 +12238,6 @@ GameObject:
   - component: {fileID: 1357269754}
   - component: {fileID: 1357269756}
   - component: {fileID: 1357269755}
-  - component: {fileID: 1357269759}
   - component: {fileID: 1357269758}
   - component: {fileID: 1357269757}
   m_Layer: 5
@@ -12351,51 +12380,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!61 &1357269759
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357269753}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.008909464, y: -0.0089098215}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 4.332166, y: 4.29653}
-  m_EdgeRadius: 0
 --- !u!1 &1365425713
 GameObject:
   m_ObjectHideFlags: 0
@@ -14252,6 +14236,7 @@ GameObject:
   - component: {fileID: 1517104530}
   - component: {fileID: 1517104529}
   - component: {fileID: 1517104528}
+  - component: {fileID: 1517104532}
   m_Layer: 5
   m_Name: ToolInputField
   m_TagString: Untagged
@@ -14437,6 +14422,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1517104526}
   m_CullTransparentMesh: 1
+--- !u!114 &1517104532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517104526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1517104528}
+          m_TargetAssemblyTypeName: FreeInputManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1526005651
 GameObject:
   m_ObjectHideFlags: 0
@@ -19915,6 +19929,7 @@ GameObject:
   - component: {fileID: 1955444459}
   - component: {fileID: 1955444458}
   - component: {fileID: 1955444461}
+  - component: {fileID: 1955444462}
   m_Layer: 5
   m_Name: DevInputField
   m_TagString: Untagged
@@ -20100,6 +20115,35 @@ MonoBehaviour:
   _myInputField: {fileID: 1955444458}
   _candidateBoxManager: {fileID: 1743763098}
   _monitorPlayerInput: {fileID: 191627906}
+--- !u!114 &1955444462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955444455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1955444461}
+          m_TargetAssemblyTypeName: FreeInputManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1957808561
 GameObject:
   m_ObjectHideFlags: 0
@@ -20964,6 +21008,7 @@ GameObject:
   - component: {fileID: 2040768547}
   - component: {fileID: 2040768546}
   - component: {fileID: 2040768549}
+  - component: {fileID: 2040768550}
   m_Layer: 5
   m_Name: GameNameInputField
   m_TagString: Untagged
@@ -21149,6 +21194,35 @@ MonoBehaviour:
   _myInputField: {fileID: 2040768546}
   _candidateBoxManager: {fileID: 554803754}
   _monitorPlayerInput: {fileID: 191627906}
+--- !u!114 &2040768550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040768543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2040768549}
+          m_TargetAssemblyTypeName: FreeInputManager, Assembly-CSharp
+          m_MethodName: OnClickField
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &2043247984
 GameObject:
   m_ObjectHideFlags: 0

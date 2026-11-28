@@ -16,7 +16,7 @@ public class FreeInputManager : MonoBehaviour
     private FreeInputEnterController _freeInputEnterController;
 
     private RectTransform _myFieldRectTransform;
-    private string _recordLastInput = "";
+    private string _recordLastInput = null;
 
     private Action<string> _sendInputValue;
     private Action _nextSelectBox;
@@ -49,9 +49,15 @@ public class FreeInputManager : MonoBehaviour
     /// </summary>
     public void RefleshField()
     {
-        _recordLastInput = "";
+        _recordLastInput = null;
         ClearBox();
         _myInputField.text = "";
+    }
+
+    public void OnClickField()
+    {
+        string inputTxt = _myInputField.text;
+        CreateEstimate(inputTxt);
     }
 
     /// <summary>
