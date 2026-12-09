@@ -87,9 +87,9 @@ public class CmdInputFieldManager : MonoBehaviour
 
         string inputTxt = _myInputField.text;
         List<string> estimateSentenced = CreateEstimated(inputTxt);
+        ClearCandidateBox();
         if(estimateSentenced == null)
         {
-            ClearCandidateBox();
             return;
         }
         CreateCandidateBox(estimateSentenced);
@@ -102,9 +102,9 @@ public class CmdInputFieldManager : MonoBehaviour
 
         string inputTxt = _myInputField.text;
         List<string> estimateWords = CreateEstimated(inputTxt);
+        ClearCandidateBox();
         if(estimateWords == null)
         {
-            ClearCandidateBox();
             return;
         }
         CreateCandidateBox(estimateWords);
@@ -147,23 +147,16 @@ public class CmdInputFieldManager : MonoBehaviour
 
     private List<string> CreateEstimated(string inputTxt)
     {
-        if (_recordLastInput != inputTxt)
-        {
-            _recordLastInput = inputTxt;
-            //ここのコマンド探索を行う深さの引数が定数になっちゃっているの改善
-            List<string> estimateSentenced = _currentWordEstimater.ReturnEstimatedStrs(inputTxt, 10);
+        _recordLastInput = inputTxt;
+        //ここのコマンド探索を行う深さの引数が定数になっちゃっているの改善
+        List<string> estimateSentenced = _currentWordEstimater.ReturnEstimatedStrs(inputTxt, 10);
 
-            //予測コマンドがヒットしない場合
-            if (estimateSentenced == null || estimateSentenced.Count == 0)
-            {
-                return null;
-            }
-            return estimateSentenced;
-        }
-        else
+        //予測コマンドがヒットしない場合
+        if (estimateSentenced == null || estimateSentenced.Count == 0)
         {
             return null;
         }
+        return estimateSentenced;
     }
 
     private void TryAction()

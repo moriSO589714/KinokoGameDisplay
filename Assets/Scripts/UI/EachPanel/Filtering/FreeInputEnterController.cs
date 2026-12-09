@@ -26,7 +26,7 @@ public class FreeInputEnterController
     /// </summary>
     public void WhenSubmitInputField()
     {
-        int currentSelectBox = _candidateBoxManager._currentSelectBoxIndex;
+        int currentSelectBox = _candidateBoxManager.CurrentSelectBoxIndex;
         if(currentSelectBox == -1)
         {
             _registerLabelFieldAct?.Invoke();

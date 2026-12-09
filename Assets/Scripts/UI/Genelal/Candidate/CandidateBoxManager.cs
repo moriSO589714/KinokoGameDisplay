@@ -17,7 +17,7 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
     private List<List<string>> _pages = new List<List<string>>();
     private int _currentPageIndex = -1;
 
-    public int _currentSelectBoxIndex { get; private set; } = -1;
+    public int CurrentSelectBoxIndex { get; private set; } = -1;
     public Action RegisterSelected;
 
     //マネージャーの初期化処理
@@ -25,7 +25,7 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
     {
         ClearActiveStucks();
         _currentPageIndex = -1;
-        _currentSelectBoxIndex = -1;
+        CurrentSelectBoxIndex = -1;
         _pages = new List<List<string>>();
     }
 
@@ -115,12 +115,12 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
     /// </summary>
     public string ReturnSelectedTxt()
     {
-        if(_currentSelectBoxIndex == -1)
+        if(CurrentSelectBoxIndex == -1)
         {
             return null;
         }
 
-        return _activeStuckPool[_currentSelectBoxIndex]._pureTxt;
+        return _activeStuckPool[CurrentSelectBoxIndex]._pureTxt;
     }
 
     /// <summary>
@@ -147,7 +147,7 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
                 //プールのボックスが不足している場合はインスタンスする
                 targetBox = InstCandidateBox();
             }
-            targetBox.Set(page[i], FocusBox, RegisterSelected);
+            targetBox.Set(page[i], FocusBox, ReleaseCurrentSelectBox, RegisterSelected);
 
             //生成したラベルを正しい位置に移動させる
             Vector2 createPos = new Vector2();
@@ -222,38 +222,46 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
         _currentPageIndex = nextPage;
     }
 
+    /// <summary>
+    /// Tabボタンで切り替える時の入口
+    /// </summary>
     private void MoveSelectBox(int move)
     {
-        if(_currentSelectBoxIndex != -1)
-        {
-            _activeStuckPool[_currentSelectBoxIndex].LeaveThis();
-        }
+        ReleaseCurrentSelectBox();
         RecursiveMoveSelectBox(move);
+    }
+
+    private void ReleaseCurrentSelectBox()
+    {
+        if (CurrentSelectBoxIndex != -1)
+        {
+            _activeStuckPool[CurrentSelectBoxIndex].LeaveThis();
+        }
     }
 
     private void RecursiveMoveSelectBox(int move)
     {
-        int nextSelect = _currentSelectBoxIndex + move;
+        int nextSelect = CurrentSelectBoxIndex + move;
         //次のページに行く必要がある場合
         if (nextSelect >= _pages[_currentPageIndex].Count)
         {
-            int end = _pages[_currentPageIndex].Count - _currentSelectBoxIndex;
+            int end = _pages[_currentPageIndex].Count - CurrentSelectBoxIndex;
             MovePerPage(true);
-            _currentSelectBoxIndex = 0;
+            CurrentSelectBoxIndex = 0;
             RecursiveMoveSelectBox(move - end);
             return;
         }
         else if (nextSelect < 0)//前のページに行く必要がある場合
         {
-            int end = _currentSelectBoxIndex + 1;
+            int end = CurrentSelectBoxIndex + 1;
             MovePerPage(false);
-            _currentSelectBoxIndex = _pages[_currentPageIndex].Count - 1;
+            CurrentSelectBoxIndex = _pages[_currentPageIndex].Count - 1;
             RecursiveMoveSelectBox(move + end);
             return;
         }
 
         _activeStuckPool[nextSelect].SelectThis();
-        _currentSelectBoxIndex = nextSelect;
+        CurrentSelectBoxIndex = nextSelect;
     }
 
     private void IdentificationSelectBox(int boxIndex)
@@ -266,7 +274,7 @@ public class CandidateBoxManager : ObjectStuckPool<CandidateBox>
         }
 
         _activeStuckPool[boxIndex].SelectThis();
-        _currentSelectBoxIndex = boxIndex;
+        CurrentSelectBoxIndex = boxIndex;
     }
 
     private int GetDirection(bool booleanDirection)

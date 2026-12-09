@@ -11,6 +11,7 @@ public class CandidateBox : MonoBehaviour
     public string _pureTxt { get; private set; }
     public Action<CandidateBox> _focusAct;
     public Action _onClickAct;
+    public Action _releaseFocusCandidate;
 
     private Sprite _normalSprite;
     private string _labelTxt;
@@ -20,7 +21,7 @@ public class CandidateBox : MonoBehaviour
         _normalSprite = gameObject.GetComponent<Image>().sprite;
     }
 
-    public void Set(string txt, Action<CandidateBox> focusAct, Action clickAct)
+    public void Set(string txt, Action<CandidateBox> focusAct, Action releaseFocusCandidate, Action clickAct)
     {
         _pureTxt = txt;
         _labelTxt = StrTools.ReplaceOverWords(txt, _limitLabelLength);
@@ -28,6 +29,7 @@ public class CandidateBox : MonoBehaviour
 
         _focusAct = focusAct;
         _onClickAct = clickAct;
+        _releaseFocusCandidate = releaseFocusCandidate;
     }
 
     public void SelectThis()
@@ -42,12 +44,10 @@ public class CandidateBox : MonoBehaviour
 
     public void SelectedFromEventSystem()
     {
+        //現在選択中のCandidateBoxの選択を解除する
+        _releaseFocusCandidate?.Invoke();
+        //このオブジェクトを選択中にする
         _focusAct?.Invoke(this);
-    }
-
-    public void SelectOutFromEventSystem()
-    {
-        LeaveThis();
     }
 
     public void OnClickAct()

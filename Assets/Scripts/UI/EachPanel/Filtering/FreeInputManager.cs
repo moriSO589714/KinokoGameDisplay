@@ -122,28 +122,20 @@ public class FreeInputManager : MonoBehaviour
     }
 
     private void CreateEstimate(string inputTxt)
-    {
-        //前回の入力から入力値が変更されている場合
-        if(_recordLastInput != inputTxt)
-        {
+    { 
             _recordLastInput = inputTxt;
+
             //予測単語群を取得
             List<string> estimateWords = _pickUpCandidateElementProc.CreateCandidates(inputTxt);
 
+            ClearBox();
             //予測単語が無い場合はパネルを初期化して終了
-            if(estimateWords == null || estimateWords.Count == 0)
+            if (estimateWords == null || estimateWords.Count == 0)
             {
-                ClearBox();
                 return;
             }
 
             CreateEstimateBox(estimateWords);
-        }
-        else
-        {
-            //パネルを初期化して非表示にする
-            ClearBox();
-        }
     }
 
     private void CreateEstimateBox(List<string> estimateWords)
