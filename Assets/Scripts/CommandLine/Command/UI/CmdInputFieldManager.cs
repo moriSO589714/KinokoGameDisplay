@@ -49,7 +49,11 @@ public class CmdInputFieldManager : MonoBehaviour
         _previousSelectBox = () => _candidateBoxManager.MovePerSelectBox(false);
 
         _freeInputEnterController = new FreeInputEnterController(TryAction, ReflectCandidiateValue, _candidateBoxManager);
-        _cmdSendButton.ClickAct =  OnValueSubmit;
+        _cmdSendButton.ClickAct = () => 
+            { TryAction();
+              //InputFieldのChangeInputfieldVal発火によって作成されたCandidateBox群を削除する
+              ClearCandidateBox();
+            };
         _monitorPlayerInput.EnterAct = ActivateField;
     }
 
