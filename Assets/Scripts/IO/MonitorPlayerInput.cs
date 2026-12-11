@@ -7,6 +7,7 @@ public class MonitorPlayerInput : MonoBehaviour
     public Action UpArrowAct;
     public Action DownArrowAct;
     public Action EscapeAct;
+    public Action EnterAct;
     public Action<float> OnMouseScroll;
     void Update()
     {
@@ -35,6 +36,11 @@ public class MonitorPlayerInput : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (EscapeAct != null) EscapeAct();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Return))
+        {
+            if(EnterAct != null) EnterAct();
         }
     }
 }

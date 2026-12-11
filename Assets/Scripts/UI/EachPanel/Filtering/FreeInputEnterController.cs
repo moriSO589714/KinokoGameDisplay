@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 /// <summary>
 /// InputFieldでのEnter入力を状況に応じて発火させるメソッドを変化させる

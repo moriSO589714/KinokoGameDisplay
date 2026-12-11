@@ -28,8 +28,7 @@ public class CmdLoader : MonoBehaviour
         Debug.Log("コマンドライブラリの取得に成功しました(cmd)");
         SetCommandReceiver();
         _cmdSceneManager.InputFieldManager._setCommandReceiver = SetCommandReceiver;
-        Debug.Log("コマンドシーンのロードに成功しました(cmd)");
-
+        Debug.Log("コマンドシーンのロードに成功しました(cmd)");        
     }
 
     private void SetCommandReceiver()

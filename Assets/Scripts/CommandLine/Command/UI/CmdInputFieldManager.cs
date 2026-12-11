@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -33,6 +34,7 @@ public class CmdInputFieldManager : MonoBehaviour
     //予測変換に利用するフィールド
     private string _recordLastInput = null;
     private bool _isWordEstimateActive = false;
+    private bool _isSelectedField = false;
     private WordEstimater _currentWordEstimater;
     private Action _nextSelectBox;
     private Action _previousSelectBox;
@@ -48,6 +50,7 @@ public class CmdInputFieldManager : MonoBehaviour
 
         _freeInputEnterController = new FreeInputEnterController(TryAction, ReflectCandidiateValue, _candidateBoxManager);
         _cmdSendButton.ClickAct =  OnValueSubmit;
+        _monitorPlayerInput.EnterAct = ActivateField;
     }
 
     //2択の解答処理をアクションとして代入する用(引数がboolのメソッドをアクションとして登録するため)
@@ -84,6 +87,7 @@ public class CmdInputFieldManager : MonoBehaviour
     {
         CancelEndEdit();
         if (_isWordEstimateActive == false) return;
+        _isSelectedField = true;
 
         string inputTxt = _myInputField.text;
         List<string> estimateSentenced = CreateEstimated(inputTxt);
@@ -128,6 +132,7 @@ public class CmdInputFieldManager : MonoBehaviour
         bool canceled = await UniTask.WaitUntil(() => !Input.GetMouseButton(0), PlayerLoopTiming.LastUpdate, cancellationToken: _endEditsCts.Token).SuppressCancellationThrow();
         if (canceled) return;
         ClearCandidateBox();
+        _isSelectedField = false;
     }
 
     public void OnValueSubmit()
@@ -214,7 +219,25 @@ public class CmdInputFieldManager : MonoBehaviour
 
     private void ReflectCandidiateValue()
     {
+        //値登録時にinputFieldへの選択が外れるため
+        _isSelectedField = false;
+
         string selectedTxt = _candidateBoxManager.ReturnSelectedTxt();
         _myInputField.text = selectedTxt;
+    }
+
+    /// <summary>
+    /// InputFieldが選択されてない時にGUIからじゃなくて、スクリプトからアクティブにする
+    /// Enter押された時とか
+    /// </summary>
+    private void ActivateField()
+    {
+        if (_isSelectedField) return;
+
+        var eventData = new PointerEventData(EventSystem.current)
+        {
+            button = PointerEventData.InputButton.Left
+        };
+        ExecuteEvents.Execute(_myInputField.gameObject, eventData, ExecuteEvents.pointerClickHandler);
     }
 }
